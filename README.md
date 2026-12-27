@@ -2,11 +2,11 @@
 
 A private, offline-first iPhone app for tracking skin progress day by day, with a built-in AI assistant that reads your diary and compares your photos over time.
 
-**Live app:** https://ongmikey05.github.io/skin-diary/ (open in Safari on iPhone, then Share → Add to Home Screen)
+**Live app:** https://superb-gingersnap-1dc67b.netlify.app/ (open in Safari on iPhone, then Share → Add to Home Screen)
 
 ![Skin Diary screenshots](screenshots.png)
 
-*Screenshots use generated placeholder images, not real photos.*
+*Screenshots use drawn placeholder faces and made-up entries, not real photos.*
 
 ## Why I built it
 
@@ -16,11 +16,14 @@ I was repairing my skin barrier and wanted to reintroduce a cleanser gradually, 
 
 - **Calendar:** every day shows a photo thumbnail and markers for products used, due days and notes.
 - **3 photos a day:** front, left side and right side.
+- **Themes and colours:** several themes (sage, black & white, carbon, navy, slate, forest, midnight) with dark mode, and 30+ product colours plus a custom colour.
 - **Morning and night checklists:** each product belongs to a morning, night or as-needed routine.
-- **Reintroduction planner:** tracked products follow a schedule (every 4th, 3rd or 2nd day, or daily) with a contact-time goal and a built-in timer.
-- **Ask (AI chatbot):** chat with Claude about your progress. It reads the whole diary (products, routines, notes, plans) and uses a tool to fetch the specific photos it needs, for example day 1 against today, or before and after starting an active.
+- **Reintroduction planner:** plan a product like a retinoid in phases (for example, spot test daily for a week, then full face every 3rd day, then every 2nd), and change any single day. Each phase can run every few days or on chosen weekdays, with a note on when to move on. Each use is logged as a spot test or full face.
+- **Test areas:** try a product on one small patch a step ahead of the rest of the face, on its own schedule, and get a warning about products that shouldn't share a night.
+- **Ask (free AI chatbot):** ask whether your skin is improving. It reads the whole diary (products, routines, plans, notes) and compares a labelled set of photos: day 1, the day before an active started, a midpoint and the latest days, plus any dates you mention.
 - **Photo timeline and compare, streak counter, backup and restore.**
-- **Private by design:** no accounts or server. Data stays on the phone; only an Ask question sends the diary and the photos Claude asks for to Anthropic's API.
+- **Sync (optional, off by default):** copies the diary to a private GitHub repository you own, one file per day and per photo. It sends only what changed, waits when offline, and carries on after an interruption. It refuses to connect to a public repository.
+- **Private by design:** no accounts or server. Data stays on the phone unless you turn on sync or ask the AI a question, which sends the diary and a few photos to Google's Gemini API.
 - **Works offline:** everything except Ask runs with no internet.
 
 ## How it works
@@ -30,9 +33,10 @@ I was repairing my skin barrier and wanted to reintroduce a cleanser gradually, 
 | Platform | Progressive Web App built for iPhone: standalone display, safe-area insets, dark mode, haptics |
 | Front end | Plain HTML, CSS and JavaScript, with no frameworks or dependencies |
 | Storage | IndexedDB (days, products, photos and thumbnails as blobs, chats). Photos are resized on the device |
-| AI | Claude API called directly from the device with the user's own key: streamed responses, adaptive thinking, and a `get_photos` tool the model calls to request specific days and angles. Sonnet 5.5 by default, Opus 5.5 optional |
+| AI | Google Gemini API (free tier) called directly from the device with the user's own key: streamed responses, labelled photo selection, and automatic fallback to another Gemini model if one is busy or out of free quota |
+| Sync | GitHub REST API called directly from the device with a key limited to one repository. The phone is the source of truth: each run compares saved revisions with what was last sent, and a remote file is deleted only after the user deletes it in the app |
 | Offline | A service worker caches every file, with a content-hash version so updates install automatically |
-| Security | A strict Content Security Policy: only the app's own script can run, and network access is limited to the Claude API |
+| Security | A strict Content Security Policy: only the app's own script can run, and network access is limited to the Gemini and GitHub APIs |
 
 ## Run locally
 
