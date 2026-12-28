@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4/BCixbZEzCcxbA/jC9ZQ1AeQPjjklNvP009t84DQ3Y=' 'sha256-DTaTiFtsjKad59Qxp8FYewZOdJWLXXyfQVMoGi4l0tc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'"><!--/CSP-->
+<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4/BCixbZEzCcxbA/jC9ZQ1AeQPjjklNvP009t84DQ3Y=' 'sha256-eCEPyfqSoBukNkE6k4pE5X+OR3pKrV9DN38JbooUQzo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'"><!--/CSP-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skin Diary</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -30,7 +30,7 @@
   --paper: #FFFFFF; --surface: #F7F3FC; --mist: #ECE4F8; --sage: #A78AE0;
   --deep: #553A9C;       /* buttons, links */
   --on-deep: #FFFFFF; --ink: #39324E; --muted: #645C7A; --hair: rgba(57, 50, 78, .13);
-  --honey: #7450BC;      /* the product being reintroduced */
+  --honey: #7450BC;      /* the product being introduced */
   --honey-soft: #EFE7FB; --danger: #C2412F;
   --bar: rgba(255, 255, 255, .88); --glass: rgba(255, 255, 255, .95); --behind: #000; --scrim: rgba(30, 22, 48, .36);
   /* home screen: widgets, week strips and pearls */
@@ -945,7 +945,7 @@ function productById(id) { return S.products.find(p => p.id === id); }
 async function saveProduct(p) { await store.put('products', p); }
 function usesOf(pid) { const out = []; for (const [k, d] of S.days) if (d.used && d.used[pid]) out.push(k); return out.sort(); }
 
-/* Reintroduction plans. A tracked product has a start date and a list of phases. Each phase is a
+/* Introduction plans. A tracked product has a start date and a list of phases. Each phase is a
    spot test or full-face application, every N days, for a number of days; the last phase keeps going.
    Single days can be changed (spot, full or rest) without touching the plan. */
 const MODES = { spot: 'Spot test', full: 'Full face' };
@@ -1006,7 +1006,7 @@ function nightPlan(p, k) {
 }
 const names = list => { const n = list.map(a => a.name); return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 const whenWord = p => routineOf(p) === 'pm' ? 'tonight' : 'today';
-/* Products that shouldn't go on the same day as a reintroduced product (e.g. benzoyl peroxide on Differin nights) */
+/* Products that shouldn't go on the same day as an introduced product (e.g. benzoyl peroxide on Differin nights) */
 function clashFor(q, k) {
   for (const p of sortedProducts()) {
     if (!p.tracked || p.id === q.id || !Array.isArray(p.avoid) || !p.avoid.includes(q.id)) continue;
@@ -1203,7 +1203,7 @@ function renderCalendar() {
   $('#monthYear').textContent = y;
   const offset = (first.getDay() + 6) % 7, daysIn = new Date(y, m + 1, 0).getDate();
   const tracked = sortedProducts().filter(p => p.tracked);
-  // one reintroduced product uses the theme's colour; with several, each keeps its own so they can be told apart
+  // one product being introduced uses the theme's colour; with several, each keeps its own so they can be told apart
   const markOf = p => tracked.length > 1 ? colorCss(p.color) : 'var(--mark)';
   // Weeks run early to late. By default three are shown: this week and the two before it, kept inside the month.
   const rows = Math.ceil((offset + daysIn) / 7), here = (y - now.getFullYear()) * 12 + m - now.getMonth();
@@ -1226,7 +1226,7 @@ function renderCalendar() {
   $('#fullMonthBtn').textContent = S.fullMonth ? 'Show less' : 'Full month';
   renderToday(); renderInstallTip(); updateNav();
 }
-/* One day: a photo in a pearl, the date, and marks for the product being reintroduced. Other products and notes show when the day is opened. */
+/* One day: a photo in a pearl, the date, and marks for the product being introduced. Other products and notes show when the day is opened. */
 function dayCell(k, d, tk, tracked, markOf) {
   const day = S.days.get(k), ph = photosOn(k), planned = [], cls = ['dy']; let dots = '';
   for (const p of tracked) {
@@ -1244,7 +1244,7 @@ function dayCell(k, d, tk, tracked, markOf) {
   const label = [fmtLong(k), ph.length ? 'photo' : '', usedN ? `${usedN} product${usedN > 1 ? 's' : ''}` : '', day && day.notes ? 'note' : '', planned.length ? planned.join(' and ') + ' planned' : ''].filter(Boolean).join(', ');
   return `<button class="${cls.join(' ')}" data-act="open-day" data-day="${k}" aria-label="${esc(label)}"><span class="pearl">${ph.length ? `<img src="${coverOf(k).url}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="num">${d}</span><span class="dots">${dots}</span></button>`;
 }
-/* The next day a reintroduced product is due, counting today until it's logged */
+/* The next day a product being introduced is due, counting today until it's logged */
 function nextUse(p) {
   let k = todayKey(); if (usedEntry(p, k)) k = addDays(k, 1);
   for (let i = 0; i < 400; i++, k = addDays(k, 1)) if (nightPlan(p, k).any) return k;
@@ -1357,7 +1357,7 @@ function renderProducts() {
       html += `<button class="row" data-act="open-product" data-pid="${p.id}"><span class="swatch" style="--c:${colorCss(p.color)}"></span><span class="txt"><span class="name">${esc(p.name)}</span>${meta}</span>${ICON.chev}</button>`;
     }
     html += '</div>';
-    if (!list.some(p => p.tracked)) html += `<p class="hint">Bringing a product back slowly? Tap it to plan spot tests and full-face days.</p>`;
+    if (!list.some(p => p.tracked)) html += `<p class="hint">Introducing a product slowly? Tap it to plan spot tests and full-face days.</p>`;
   }
   const names = new Set(list.map(p => p.name.toLowerCase()));
   const sugg = SUGGEST.filter(s => !names.has(s.toLowerCase()));
@@ -1493,7 +1493,7 @@ function renderProductSheet() {
     <div><p class="group-label">When you use it</p><div class="seg routine" role="radiogroup" aria-label="When you use it">${ROUTINES.map(([r, l]) => `<button role="radio" aria-checked="${routineOf(p) === r}" data-act="set-routine" data-pid="${p.id}" data-r="${r}">${l}</button>`).join('')}</div>
     <p class="group-foot">It shows in that checklist each day. You can still tick it anywhere with “Other product”.</p></div>
     <div><p class="group-label">Colour</p><div class="group"><div class="swatches" role="radiogroup" aria-label="Colour">${PRODUCT_COLORS.map((c, i) => `<button role="radio" aria-checked="${p.color === c}" aria-label="Colour ${i + 1}" data-act="set-color" data-c="${c}" style="--c:${colorCss(c)}"></button>`).join('')}<label class="custom-color ${PRODUCT_COLORS.includes(p.color) ? '' : 'on'}" aria-label="Custom colour" style="--c:${colorCss(p.color)}"><input type="color" id="customColor" value="${/^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '#888888'}"></label></div></div><p class="group-foot">The last circle lets you pick any colour.</p></div>
-    <div><div class="group"><div class="row"><span class="txt"><span class="name">Reintroduce slowly</span></span><button class="switch" role="switch" aria-checked="${!!p.tracked}" aria-label="Reintroduce slowly" data-act="toggle-tracked"></button></div></div>
+    <div><div class="group"><div class="row"><span class="txt"><span class="name">Introduce slowly</span></span><button class="switch" role="switch" aria-checked="${!!p.tracked}" aria-label="Introduce slowly" data-act="toggle-tracked"></button></div></div>
     <p class="group-foot">Plan spot tests and full-face days in phases. Planned days show on the calendar.</p></div>
     ${plan}
     <div class="group"><button class="row destructive" data-act="delete-product">Delete product</button></div>`;
@@ -1814,7 +1814,7 @@ function buildContext() {
     line += past.length ? ` | used on ${past.length} day(s), first ${past[0]}, last ${past[past.length - 1]}` : ' | not used yet';
     if (p.tracked) {
       const pl = planOf(p);
-      line += ` | REINTRODUCTION PLAN from ${pl.start}: ` + pl.phases.map((ph, i) => `phase ${i + 1} ${MODES[ph.mode].toLowerCase()} ${freqText(ph)}${i < pl.phases.length - 1 ? ` for ${Math.max(1, ph.days || 7)} days` : ' ongoing'}${ph.note ? ` (move on when: ${ph.note})` : ''}`).join(', then ');
+      line += ` | INTRODUCTION PLAN from ${pl.start}: ` + pl.phases.map((ph, i) => `phase ${i + 1} ${MODES[ph.mode].toLowerCase()} ${freqText(ph)}${i < pl.phases.length - 1 ? ` for ${Math.max(1, ph.days || 7)} days` : ' ongoing'}${ph.note ? ` (move on when: ${ph.note})` : ''}`).join(', then ');
       line += ` | today: ${phaseProgress(p, tk)}`;
       const ov = Object.entries(p.overrides || {}); if (ov.length) line += ` | single days changed: ${ov.map(([d, v]) => `${d} ${v}`).join(', ')}`;
       for (const a of areasOf(p)) { const ap = planOf(a); line += ` | TEST AREA "${a.name}" from ${ap.start}: ` + ap.phases.map((ph, i) => `${freqText(ph)}${i < ap.phases.length - 1 ? ` for ${Math.max(1, ph.days || 7)} days` : ''}`).join(', then ') + (a.until ? ` until ${a.until}, then follows the face plan` : ' ongoing') + ' (on face nights that are not test-area nights, the area is left out)'; }
@@ -1826,7 +1826,7 @@ function buildContext() {
   if (pdays.length) L.push(`- First photo day (baseline): ${pdays[0]}. Latest photo day: ${pdays[pdays.length - 1]}. Days with photos: ${pdays.length}.`);
   else L.push('- No photos yet.');
   for (const p of list.filter(isActive)) { const f = usesOf(p.id).filter(u => u <= tk)[0]; if (f) L.push(`- First used "${p.name}": ${f}`); }
-  L.push('\nDAILY LOG (oldest first). AM = morning, PM = night, untimed = logged before morning/night tracking. For reintroduced products, (spot) = spot test, (full) = full face.');
+  L.push('\nDAILY LOG (oldest first). AM = morning, PM = night, untimed = logged before morning/night tracking. For introduced products, (spot) = spot test, (full) = full face.');
   const days = new Set([...S.days.keys(), ...pdays].filter(k => k <= tk));
   for (const k of [...days].sort()) {
     const d = S.days.get(k); const ph = photosOn(k).filter(p => ANGLE_KEYS.includes(p.angle)).map(p => p.angle);
@@ -1837,7 +1837,7 @@ function buildContext() {
   }
   return L.join('\n');
 }
-const SYSTEM_PROMPT = `You are the skin check-in assistant inside Skin Diary, a private iPhone journal. The user takes three photos a day (front, left side, right side) and logs morning and night products, notes, and a slow reintroduction plan (spot tests, then full-face use) for products like Differin.
+const SYSTEM_PROMPT = `You are the skin check-in assistant inside Skin Diary, a private iPhone journal. The user takes three photos a day (front, left side, right side) and logs morning and night products, notes, and a slow introduction plan (spot tests, then full-face use) for products like Differin.
 
 Your main job: look at the photos you are given and tell the user, quickly and honestly, whether their skin looks like it is improving, staying the same or getting worse.
 

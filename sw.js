@@ -1,6 +1,6 @@
 /* Skin Diary offline cache. After the first open, the whole app loads from the phone, no internet needed.
    Your diary itself (photos, notes, products) lives in the phone's app storage, never in this cache. */
-const CACHE = 'skin-diary-fe118647cf';
+const CACHE = 'skin-diary-bbbf376d40';
 const FILES = [
   './',
   './index.html',
