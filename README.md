@@ -12,7 +12,7 @@ It opens in any browser and starts empty, because your diary is stored only on y
 
 ## Why I built it
 
-I was repairing my skin barrier and wanted to reintroduce a cleanser gradually, while tracking how my skin responded. I wanted a tracker that supported that kind of schedule, kept my photos on my phone, and could tell me honestly whether things were improving, so I used AI to build my own.
+I was repairing my skin barrier and wanted to introduce adapalene, a retinoid, slowly while tracking how my skin responded. I wanted a tracker that supported that kind of schedule, kept my photos on my phone, and could tell me honestly whether things were improving, so I used AI to build my own.
 
 ## Features
 
@@ -20,7 +20,7 @@ I was repairing my skin barrier and wanted to reintroduce a cleanser gradually, 
 - **3 photos a day:** front, left side and right side, taken with a built-in camera that has a round frame, so nothing gets cut off.
 - **Themes and colours:** Lilac and Chocolate themes, and 30+ product colours plus a custom colour.
 - **Morning and night checklists:** each product belongs to a morning, night or as-needed routine.
-- **Reintroduction planner:** plan a product like a retinoid in phases (for example, spot test daily for a week, then full face every 3rd day, then every 2nd), and change any single day. Each phase can run every few days or on chosen weekdays, with a note on when to move on. Each use is logged as a spot test or full face.
+- **Slow introduction planner:** bring in a product like adapalene in phases (for example, spot test daily for a week, then full face every 3rd day, then every 2nd), and change any single day. Each phase can run every few days or on chosen weekdays, with a note on when to move on. Each use is logged as a spot test or full face.
 - **Test areas:** try a product on one small patch a step ahead of the rest of the face, on its own schedule, and get a warning about products that shouldn't share a night.
 - **Ask (free AI chatbot):** ask whether your skin is improving. It reads the whole diary (products, routines, plans, notes) and compares a labelled set of photos: day 1, the day before an active started, a midpoint and the latest days, plus any dates you mention.
 - **Photo timeline and compare:** two photos share one circle, and you drag to reveal the change. Plus backup and restore.
