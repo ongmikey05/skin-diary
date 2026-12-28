@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lEyQOeszVDLcKsycN6t+9E5hKhLlT1aRqgPeLDE0GiM=' 'sha256-1R7qgsia+Cu1ou/asMTZm0O9CrDIRlztfx617iV9jPI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'"><!--/CSP-->
+<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4/BCixbZEzCcxbA/jC9ZQ1AeQPjjklNvP009t84DQ3Y=' 'sha256-DTaTiFtsjKad59Qxp8FYewZOdJWLXXyfQVMoGi4l0tc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'"><!--/CSP-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skin Diary</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -12,58 +12,57 @@
 <meta name="apple-mobile-web-app-title" content="Skin Diary">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<script>try{var t=localStorage.getItem('sd-palette');if(t&&t!=='sage')document.documentElement.dataset.palette=t}catch(e){}</script>
-<meta name="theme-color" content="#EEF2EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131915" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem('sd-palette')==='choc')document.documentElement.dataset.palette='choc'}catch(e){}</script>
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-v2-180.png">
 <link rel="icon" type="image/png" href="icon-v2-192.png">
 
 <style>
-@font-face { font-family: 'Fraunces'; src: url(fraunces.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url(figtree.woff2) format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Yeseva One'; src: url(yeseva-one.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 </style>
 <!--/PWA-HEAD-->
 <style>
-/* Layout: an iOS app shell. Frosted nav + tab bars over one scroller; a month of daily photos is the hero; days open as card sheets. */
+/* Layout: an iOS app shell. Three widgets (today, next retinoid, streak) over a few week strips; days open as card sheets.
+   Two themes, picked in Settings: Lilac (default) and Chocolate. */
 :root {
-  --paper: #EEF2EA;      /* cool sage-tinted ground */
-  --surface: #FAFBF8;    /* grouped rows, fields */
-  --mist: #DDE6D7;       /* soft sage fill for the one highlighted block */
-  --sage: #7E9B7E;       /* calm accent */
-  --deep: #3D5C48;       /* tint: buttons, links, today ring */
-  --on-deep: #F4F7F1;
-  --ink: #1E2A23;
-  --muted: #66766C;
-  --hair: rgba(30, 42, 35, .13);
-  --honey: #B27E33;      /* the product being reintroduced */
-  --honey-soft: #F2E5CB;
-  --danger: #C2412F;
-  --bar: rgba(238, 242, 234, .8);
-  --glass: rgba(250, 251, 248, .94);
-  --behind: #000;
-  --scrim: rgba(0, 0, 0, .32);
+  --paper: #FFFFFF; --surface: #F7F3FC; --mist: #ECE4F8; --sage: #A78AE0;
+  --deep: #553A9C;       /* buttons, links */
+  --on-deep: #FFFFFF; --ink: #39324E; --muted: #645C7A; --hair: rgba(57, 50, 78, .13);
+  --honey: #7450BC;      /* the product being reintroduced */
+  --honey-soft: #EFE7FB; --danger: #C2412F;
+  --bar: rgba(255, 255, 255, .88); --glass: rgba(255, 255, 255, .95); --behind: #000; --scrim: rgba(30, 22, 48, .36);
+  /* home screen: widgets, week strips and pearls */
+  --w1: #FAF6FF; --w2: #E6DBF7; --w-ink: #39324E; --w-muted: #645C7A; --w-btn: #553A9C; --w-btn-ink: #FFFFFF;
+  --w-shadow: inset 0 2px 3px #FFFFFF, inset 0 -6px 10px rgba(195, 176, 230, .35), 0 7px 14px -5px rgba(195, 176, 230, .6);
+  --strip: #FBF6EB; --strip-line: #DCD0E0; --ring: #A78AE0; --mark: #7450BC; --mark-key: #7450BC;
+  --pearl: radial-gradient(circle at 33% 26%, #FFFFFF 0 10%, #FFFBF3 24%, #F6ECF3 46%, #DDE6F6 68%, #D3CBE8 84%, #F9DDE8 100%);
+  --pearl-plan: radial-gradient(circle at 33% 26%, #FFFFFF 0 10%, #FFF1F1 24%, #FBD6E4 46%, #E6CDF2 68%, #C9BDEB 84%, #FBDDEA 100%);
+  --drop: 0 5px 7px -2px rgba(138, 127, 174, .35), 0 1px 2px rgba(138, 127, 174, .2);
   --p1: #7E9B7E; --p2: #5A8A8C; --p3: #A493B6; --p4: #C2A877; --p5: #C48E8A; --p6: #6F7F5A;
-  --display: 'Fraunces', 'New York', 'Iowan Old Style', Georgia, serif;
-  --body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --body: 'Figtree', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --brand: 'Yeseva One', Georgia, serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  --tabbar: 50px;
+  --tabbar: 62px;
   --ease: cubic-bezier(.32, .72, 0, 1);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #131915; --surface: #1D2620; --mist: #243129; --sage: #8FAE8C; --deep: #A8C6A2; --on-deep: #14201A;
-    --ink: #E6ECE3; --muted: #9AA99F; --hair: rgba(230, 236, 227, .13); --honey: #D9A85E; --honey-soft: #3A3020; --danger: #FF6B5A;
-    --bar: rgba(19, 25, 21, .8); --glass: rgba(36, 46, 40, .94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #131915; --surface: #1D2620; --mist: #243129; --sage: #8FAE8C; --deep: #A8C6A2; --on-deep: #14201A;
-  --ink: #E6ECE3; --muted: #9AA99F; --hair: rgba(230, 236, 227, .13); --honey: #D9A85E; --honey-soft: #3A3020; --danger: #FF6B5A;
-  --bar: rgba(19, 25, 21, .8); --glass: rgba(36, 46, 40, .94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark;
+:root[data-palette="choc"] {
+  --paper: #2A1A14; --surface: #38251D; --mist: #4A3127; --sage: #C08A64;
+  --deep: #F3DFC1; --on-deep: #3A231A; --ink: #F8EDDC; --muted: #CDB49C; --hair: rgba(248, 237, 220, .15);
+  --honey: #E0A277; --honey-soft: #4C3125; --danger: #FF9179;
+  --bar: rgba(42, 26, 20, .88); --glass: rgba(64, 43, 34, .96); --scrim: rgba(0, 0, 0, .5);
+  --w1: #FCF4E6; --w2: #EAD7BC; --w-ink: #3A231A; --w-muted: #705143; --w-btn: #4A2C20; --w-btn-ink: #FCF4E6;
+  --w-shadow: inset 0 2px 3px #FFFFFF, inset 0 -6px 10px rgba(211, 183, 152, .5), 0 8px 16px -6px rgba(0, 0, 0, .5);
+  --strip: #F7ECDA; --strip-line: #DCC8AC; --ring: #C98455; --mark: #8E4F2E; --mark-key: #E0A277;
+  --pearl: radial-gradient(circle at 33% 26%, #FFFFFF 0 10%, #FFFAF0 24%, #F8EBD8 46%, #EBD6BC 68%, #D3B798 84%, #F6E6D0 100%);
+  --pearl-plan: radial-gradient(circle at 33% 26%, #FFFFFF 0 10%, #F3D9BF 24%, #C08A64 46%, #8E583B 68%, #6B3D28 84%, #B98662 100%);
+  --drop: 0 5px 7px -2px rgba(26, 15, 10, .35), 0 1px 2px rgba(26, 15, 10, .2);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -102,15 +101,13 @@ body.has-sheet .stage { transform: translateY(calc(var(--safe-top) + 6px)) scale
 .nav-title { font-size: 17px; font-weight: 600; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; white-space: nowrap; }
 .navbar.compact .nav-title { opacity: 1; transform: none; }
 .nav-right { justify-self: end; display: flex; align-items: center; }
-.wordmark { font-family: var(--display); font-variation-settings: "SOFT" 100; font-size: 17px; color: var(--muted); transition: opacity .2s; }
-.navbar.compact .wordmark { opacity: 0; }
 .app { max-width: 600px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--deep); }
 .icon-btn:active { opacity: .45; }
 .icon-btn svg { width: 24px; height: 24px; }
 
 .large-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 2px 0 18px; }
-.large-title h1 { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 450; font-size: 40px; line-height: 1.02; letter-spacing: -.02em; }
+.large-title h1 { font-weight: 600; font-size: 32px; line-height: 1.05; letter-spacing: -.02em; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 50px; padding: 0 20px; border-radius: 14px; font-weight: 600; font-size: 17px; white-space: nowrap; transition: transform .12s, opacity .12s; }
 .btn:active { transform: scale(.97); opacity: .8; }
@@ -139,79 +136,16 @@ button.row:active, label.row:active { background: var(--mist); }
 .row.destructive { color: var(--danger); justify-content: center; }
 
 /* ---------- calendar ---------- */
-.month-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin: 0 0 16px; }
-.month-title { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
-.month-title h1 { font-family: var(--display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 400; font-size: clamp(40px, 12vw, 54px); line-height: .95; letter-spacing: -.025em; white-space: nowrap; }
-.month-title .year { font-family: var(--display); font-variation-settings: "SOFT" 100; font-size: 18px; color: var(--muted); font-variant-numeric: lining-nums; padding-left: 2px; }
-.month-nav { display: flex; align-items: center; flex-shrink: 0; margin-right: -8px; }
 .nav-left { display: flex; align-items: center; min-width: 0; }
-.today-pill { display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 13px 0 7px; border-radius: 999px; background: var(--surface); color: var(--deep); font-size: 15px; font-weight: 600; box-shadow: 0 0 0 .5px var(--hair); transition: opacity .12s, transform .12s; }
-.today-pill svg { width: 17px; height: 17px; }
-.today-pill:active { opacity: .6; transform: scale(.96); }
 
-.weekdays, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
-.weekdays { margin-bottom: 6px; }
-.weekdays span { text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
-.grid { touch-action: pan-y; transition: opacity .18s, transform .18s; }
-.grid.slide-l { opacity: 0; transform: translateX(-18px); }
-.grid.slide-r { opacity: 0; transform: translateX(18px); }
-.cell {
-  position: relative; aspect-ratio: 1 / 1.22; border-radius: 13px; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: 6px 2px 7px; background: var(--surface); border: 1px solid transparent;
-  font-variant-numeric: tabular-nums; transition: transform .12s;
-}
-.cell.blank { background: transparent; pointer-events: none; }
-.cell .num { position: relative; z-index: 1; font-size: 15px; font-weight: 500; line-height: 1.2; }
-.cell.future { background: transparent; border: 1px dashed var(--hair); }
-.cell.future .num { color: var(--muted); }
-.cell.today { border: 2px solid var(--deep); }
-.cell.today .num { font-weight: 700; color: var(--deep); }
-.cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cell.has-photo .num { background: var(--glass); color: var(--ink); border-radius: 999px; padding: 0 6px; font-size: 12.5px; font-weight: 600; }
-.cell.has-photo.today .num { background: var(--deep); color: var(--on-deep); }
-.cell:active { transform: scale(.93); }
-.dots { position: relative; z-index: 1; display: flex; gap: 3px; align-items: center; justify-content: center; min-height: 8px; }
-.cell.has-photo .dots:not(:empty) { background: var(--glass); border-radius: 999px; padding: 2px 4px; }
-.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--sage)); display: block; }
-.dots i.tk { width: 7px; height: 7px; box-sizing: border-box; }
-.dots i.tk.full { background: var(--c); }
-.dots i.tk.spot { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); border: 1.5px solid var(--c); }
-.dots i.due { background: transparent; border: 1.5px solid var(--c); width: 8px; height: 8px; box-sizing: border-box; }
-.dots i.due.spot { border-style: dotted; width: 7px; height: 7px; }
-.dots i.ar, .legend i.ar { width: 6px; height: 6px; border-radius: 1.5px; border: 1.5px solid var(--c); background: transparent; box-sizing: border-box; transform: rotate(45deg); }
-.dots i.ar.on, .legend i.ar.on { background: var(--c); }
-.dots i.note { width: 7px; height: 2px; border-radius: 2px; background: var(--muted); }
 
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 2px 22px; font-size: 13px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
-.legend .used { background: var(--honey); }
-.legend .due { border: 1.5px solid var(--c, var(--honey)); width: 9px; height: 9px; box-sizing: border-box; }
-.legend .tk { width: 8px; height: 8px; box-sizing: border-box; }
-.legend .tk.full { background: var(--c); }
-.legend .tk.spot { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); border: 1.5px solid var(--c); }
-.legend .prod { background: var(--sage); }
-.legend .note { width: 8px; height: 2px; border-radius: 2px; background: var(--muted); }
 
-/* today panel: the one highlighted object on the page */
-.today-panel { background: var(--mist); border-radius: 24px; padding: 20px; display: grid; gap: 16px; }
-.today-panel h2 { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 450; font-size: 27px; line-height: 1.12; }
-.today-panel .sub { color: var(--muted); font-size: 15px; margin-top: 2px; }
-.today-row { display: flex; align-items: center; gap: 14px; }
-.today-thumb { width: 66px; height: 84px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
-.today-thumb.empty { display: grid; place-items: center; background: var(--surface); border: 1.5px dashed var(--sage); color: var(--deep); }
-.today-thumb.empty svg { width: 26px; height: 26px; }
-.today-row .txt { min-width: 0; flex: 1; }
-.today-row .txt strong { display: block; font-weight: 600; }
-.today-row .txt span { display: block; color: var(--muted); font-size: 15px; }
 .plan-line { display: flex; gap: 12px; align-items: center; background: var(--surface); border-radius: 16px; padding: 12px 12px 12px 14px; }
 .plan-line .mark { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--honey); }
 .plan-line .mark.rest { background: transparent; border: 2px solid var(--honey); }
 .plan-line .txt { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
 .plan-line .txt strong { font-weight: 600; display: block; }
 .plan-line .txt span { color: var(--muted); display: block; font-size: 13.5px; margin-top: 2px; }
-.today-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .today-foot { font-size: 14px; color: var(--muted); }
 .today-foot button { color: var(--deep); font-weight: 600; }
 
@@ -226,15 +160,7 @@ button.row:active, label.row:active { background: var(--mist); }
 
 /* ---------- photos ---------- */
 .photo-month { margin-bottom: 24px; }
-.photo-month h2 { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 450; font-size: 21px; margin: 0 0 9px 2px; }
-.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; border-radius: 14px; overflow: hidden; }
-.ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); }
-.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .12s; }
-.ph:active img { transform: scale(.96); }
-.ph .lab { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 8px 6px; background: linear-gradient(transparent, rgba(0,0,0,.45)); color: #fff; font-size: 12.5px; font-weight: 600; text-align: left; }
-.ph .pick { position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #fff; background: rgba(0,0,0,.18); display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; }
-.ph.picked img { opacity: .78; }
-.ph.picked .pick { background: var(--deep); border-color: #fff; color: var(--on-deep); }
+.photo-month h2 { font-weight: 600; font-size: 21px; margin: 0 0 9px 2px; }
 .compare-hint { color: var(--muted); font-size: 15px; margin: -8px 0 14px 2px; }
 
 /* ---------- products ---------- */
@@ -256,7 +182,7 @@ button.row:active, label.row:active { background: var(--mist); }
 .empty { text-align: center; padding: 36px 12px; display: grid; gap: 12px; justify-items: center; }
 .empty .art { width: 84px; height: 84px; border-radius: 26px; background: var(--mist); color: var(--deep); display: grid; place-items: center; }
 .empty .art svg { width: 38px; height: 38px; }
-.empty h2 { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 450; font-size: 24px; }
+.empty h2 { font-weight: 600; font-size: 24px; }
 .empty p { color: var(--muted); max-width: 30ch; font-size: 16px; }
 
 /* ---------- tab bar ---------- */
@@ -266,10 +192,6 @@ button.row:active, label.row:active { background: var(--mist); }
   border-top: .5px solid var(--hair);
   padding: 0 var(--gutter-r) var(--safe-bottom) var(--gutter-l);
 }
-.tabbar nav { max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--tabbar); }
-.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: .01em; padding-top: 2px; }
-.tab svg { width: 26px; height: 26px; }
-.tab svg .fill { fill: transparent; }
 .tab[aria-selected="true"] { color: var(--deep); }
 .tab[aria-selected="true"] svg .fill { fill: currentColor; fill-opacity: .18; }
 
@@ -296,7 +218,7 @@ body.has-sheet .backdrop { opacity: 1; pointer-events: auto; }
 }
 .sheet-inner { max-width: 600px; margin: 0 auto; display: grid; gap: 26px; }
 .day-head { touch-action: pan-y; }
-.day-title { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 450; font-size: 34px; line-height: 1.06; letter-spacing: -.015em; text-wrap: balance; }
+.day-title { font-weight: 600; font-size: 28px; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .day-sub { color: var(--muted); margin-top: 4px; font-size: 15px; }
 .block-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; min-height: 30px; }
 .block-head h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
@@ -437,15 +359,6 @@ body.has-sheet .backdrop { opacity: 1; pointer-events: auto; }
 .vfoot .icon-btn { color: #fff; }
 
 /* compare */
-.cmp { position: relative; width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; background: #000; touch-action: none; }
-.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cmp .top { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
-.cmp .divider { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
-.cmp .knob { position: absolute; top: 50%; left: var(--x, 50%); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); display: grid; place-items: center; color: #333; pointer-events: none; }
-.cmp .knob svg { width: 20px; height: 20px; }
-.cmp .tag { position: absolute; top: 12px; font-size: 13px; font-weight: 600; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; padding: 4px 10px; border-radius: 999px; }
-.cmp .tag.l { left: 12px; } .cmp .tag.r { right: 12px; }
-.cmp-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
 
 
 /* action sheet + toast */
@@ -480,35 +393,7 @@ body.has-sheet .backdrop { opacity: 1; pointer-events: auto; }
 .haptic { position: fixed; left: -200px; top: 0; opacity: 0; pointer-events: none; }
 
 /* photo slots: front, left side, right side */
-.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.slot { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--surface); display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--deep); font-size: 14px; font-weight: 600; text-align: center; transition: transform .12s; }
-.slot:active { transform: scale(.96); }
-.slot.empty { border: 1.5px dashed var(--sage); background: transparent; }
-.slot.empty svg { width: 36px; height: 36px; color: var(--sage); }
-.slot.empty small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
-.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.slot .tag { position: absolute; left: 6px; bottom: 6px; background: var(--glass); color: var(--ink); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-.slot-tip { color: var(--muted); font-size: 14px; margin: 10px 2px 0; }
-.today-slots { gap: 7px; }
-.today-slots .slot { border-radius: 12px; }
-.today-slots .slot.empty { background: var(--surface); }
-.today-slots .slot.empty svg { width: 28px; height: 28px; }
-.today-slots .slot .tag { font-size: 11px; left: 5px; bottom: 5px; padding: 1px 7px; }
 
-/* streak */
-.streak { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: .5px solid var(--hair); }
-.streak .num { font-family: var(--display); font-variation-settings: "SOFT" 100; font-size: 54px; line-height: .85; font-weight: 400; color: var(--honey); font-variant-numeric: lining-nums tabular-nums; min-width: 34px; text-align: center; }
-.streak .txt { flex: 1; min-width: 0; }
-.streak .txt strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; }
-.streak .txt span { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.3; margin-top: 2px; }
-.week { display: grid; grid-template-columns: repeat(7, 13px); gap: 5px 4px; text-align: center; flex-shrink: 0; }
-.week b { font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1; }
-.week i { width: 13px; height: 13px; border-radius: 50%; background: var(--surface); display: block; }
-.week i.on { background: var(--honey); }
-.week i.today:not(.on) { background: transparent; box-shadow: inset 0 0 0 1.5px var(--honey); }
-.streak-pill { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px 0 8px; border-radius: 999px; background: var(--honey-soft); color: var(--honey); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; margin-right: 2px; }
-.streak-pill svg { width: 16px; height: 16px; }
-.streak-pill:active { opacity: .6; }
 
 /* photos tab */
 .seg.filter { margin: -4px 0 20px; }
@@ -516,9 +401,6 @@ body.has-sheet .backdrop { opacity: 1; pointer-events: auto; }
 .day-row { margin-bottom: 20px; }
 .day-row h2 { font-size: 16px; font-weight: 600; margin: 0 0 8px 2px; display: flex; gap: 8px; align-items: baseline; }
 .day-row h2 small { color: var(--muted); font-weight: 400; font-size: 14px; }
-.slots .ph { border-radius: 14px; }
-.ph.missing { border: 1.5px dashed var(--hair); background: transparent; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--muted); font-size: 12.5px; }
-.ph.missing svg { width: 26px; height: 26px; opacity: .7; }
 .vfoot .mid { display: flex; gap: 4px; }
 
 /* ---------- third-party overlays (hosting badges) never show ---------- */
@@ -612,30 +494,134 @@ body.kb-open .tabbar { visibility: hidden; }
 .ai-bad { color: var(--danger); }
 .about-field { width: 100%; min-height: 84px; border: 0; border-radius: 12px; background: var(--surface); padding: 10px 14px; font-size: 16px; resize: vertical; }
 
-/* ---------- themes (Settings → Theme). Sage is the default. ---------- */
-:root[data-palette="mono"] { --paper: #F4F4F3; --surface: #FFFFFF; --mist: #E6E6E4; --sage: #8A8A88; --deep: #111111; --on-deep: #FFFFFF; --ink: #111111; --muted: #6B6B69; --honey: #111111; --honey-soft: #E7E7E5; --hair: rgba(17, 17, 17, 0.13); --bar: rgba(244, 244, 243, 0.8); --glass: rgba(255, 255, 255, 0.94); --scrim: rgba(0, 0, 0, .32); color-scheme: light; }
-:root[data-palette="mono"][data-theme="dark"] { --paper: #0A0A0A; --surface: #171717; --mist: #222222; --sage: #9A9A9A; --deep: #F4F4F4; --on-deep: #0A0A0A; --ink: #F2F2F2; --muted: #9A9A9A; --honey: #F4F4F4; --honey-soft: #2A2A2A; --hair: rgba(242, 242, 242, 0.13); --bar: rgba(10, 10, 10, 0.8); --glass: rgba(23, 23, 23, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-:root[data-palette="carbon"], :root[data-palette="carbon"][data-theme] { --paper: #141516; --surface: #1E1F21; --mist: #28292C; --sage: #8A8F96; --deep: #FF8A3D; --on-deep: #1A0E05; --ink: #ECECEC; --muted: #9A9DA3; --honey: #FF8A3D; --honey-soft: #3A2616; --hair: rgba(236, 236, 236, 0.13); --bar: rgba(20, 21, 22, 0.8); --glass: rgba(30, 31, 33, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-:root[data-palette="navy"] { --paper: #F1F3F6; --surface: #FFFFFF; --mist: #DEE4ED; --sage: #6F87A6; --deep: #1B2F4E; --on-deep: #F5F8FC; --ink: #121B29; --muted: #5C6878; --honey: #C98A2E; --honey-soft: #F3E5CC; --hair: rgba(18, 27, 41, 0.13); --bar: rgba(241, 243, 246, 0.8); --glass: rgba(255, 255, 255, 0.94); --scrim: rgba(0, 0, 0, .32); color-scheme: light; }
-:root[data-palette="navy"][data-theme="dark"] { --paper: #0C1320; --surface: #151F2E; --mist: #1E2A3C; --sage: #7F98BA; --deep: #9DB8DE; --on-deep: #0C1320; --ink: #E6ECF4; --muted: #95A3B6; --honey: #E2A84E; --honey-soft: #3A2E1C; --hair: rgba(230, 236, 244, 0.13); --bar: rgba(12, 19, 32, 0.8); --glass: rgba(21, 31, 46, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-:root[data-palette="slate"] { --paper: #EEF0F2; --surface: #FAFBFC; --mist: #DDE2E7; --sage: #7C8A97; --deep: #2F3B47; --on-deep: #F4F6F8; --ink: #1B2229; --muted: #626E79; --honey: #2F8E9E; --honey-soft: #D6ECEF; --hair: rgba(27, 34, 41, 0.13); --bar: rgba(238, 240, 242, 0.8); --glass: rgba(250, 251, 252, 0.94); --scrim: rgba(0, 0, 0, .32); color-scheme: light; }
-:root[data-palette="slate"][data-theme="dark"] { --paper: #14181C; --surface: #1E242A; --mist: #283038; --sage: #8E9BA8; --deep: #C6D2DD; --on-deep: #14181C; --ink: #E5EAEE; --muted: #9AA5AF; --honey: #5FB7C7; --honey-soft: #1F3438; --hair: rgba(229, 234, 238, 0.13); --bar: rgba(20, 24, 28, 0.8); --glass: rgba(30, 36, 42, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-:root[data-palette="forest"] { --paper: #ECEEE7; --surface: #FAFBF7; --mist: #DBE1D2; --sage: #6E8461; --deep: #223826; --on-deep: #F2F5EE; --ink: #17221A; --muted: #5F6B5F; --honey: #A8743A; --honey-soft: #EFE0C9; --hair: rgba(23, 34, 26, 0.13); --bar: rgba(236, 238, 231, 0.8); --glass: rgba(250, 251, 247, 0.94); --scrim: rgba(0, 0, 0, .32); color-scheme: light; }
-:root[data-palette="forest"][data-theme="dark"] { --paper: #0E140F; --surface: #172018; --mist: #202B21; --sage: #7F9A73; --deep: #A9C49B; --on-deep: #0E140F; --ink: #E3EADF; --muted: #97A394; --honey: #D49B57; --honey-soft: #382B1C; --hair: rgba(227, 234, 223, 0.13); --bar: rgba(14, 20, 15, 0.8); --glass: rgba(23, 32, 24, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-:root[data-palette="midnight"], :root[data-palette="midnight"][data-theme] { --paper: #0E121A; --surface: #171D28; --mist: #202838; --sage: #8790A3; --deep: #E3C27A; --on-deep: #17130A; --ink: #ECEAE4; --muted: #9AA0AB; --honey: #E3C27A; --honey-soft: #3A3220; --hair: rgba(236, 234, 228, 0.13); --bar: rgba(14, 18, 26, 0.8); --glass: rgba(23, 29, 40, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="mono"]:not([data-theme="light"]) { --paper: #0A0A0A; --surface: #171717; --mist: #222222; --sage: #9A9A9A; --deep: #F4F4F4; --on-deep: #0A0A0A; --ink: #F2F2F2; --muted: #9A9A9A; --honey: #F4F4F4; --honey-soft: #2A2A2A; --hair: rgba(242, 242, 242, 0.13); --bar: rgba(10, 10, 10, 0.8); --glass: rgba(23, 23, 23, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-  :root[data-palette="carbon"]:not([data-theme="light"]) { --paper: #141516; --surface: #1E1F21; --mist: #28292C; --sage: #8A8F96; --deep: #FF8A3D; --on-deep: #1A0E05; --ink: #ECECEC; --muted: #9A9DA3; --honey: #FF8A3D; --honey-soft: #3A2616; --hair: rgba(236, 236, 236, 0.13); --bar: rgba(20, 21, 22, 0.8); --glass: rgba(30, 31, 33, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-  :root[data-palette="navy"]:not([data-theme="light"]) { --paper: #0C1320; --surface: #151F2E; --mist: #1E2A3C; --sage: #7F98BA; --deep: #9DB8DE; --on-deep: #0C1320; --ink: #E6ECF4; --muted: #95A3B6; --honey: #E2A84E; --honey-soft: #3A2E1C; --hair: rgba(230, 236, 244, 0.13); --bar: rgba(12, 19, 32, 0.8); --glass: rgba(21, 31, 46, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-  :root[data-palette="slate"]:not([data-theme="light"]) { --paper: #14181C; --surface: #1E242A; --mist: #283038; --sage: #8E9BA8; --deep: #C6D2DD; --on-deep: #14181C; --ink: #E5EAEE; --muted: #9AA5AF; --honey: #5FB7C7; --honey-soft: #1F3438; --hair: rgba(229, 234, 238, 0.13); --bar: rgba(20, 24, 28, 0.8); --glass: rgba(30, 36, 42, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-  :root[data-palette="forest"]:not([data-theme="light"]) { --paper: #0E140F; --surface: #172018; --mist: #202B21; --sage: #7F9A73; --deep: #A9C49B; --on-deep: #0E140F; --ink: #E3EADF; --muted: #97A394; --honey: #D49B57; --honey-soft: #382B1C; --hair: rgba(227, 234, 223, 0.13); --bar: rgba(14, 20, 15, 0.8); --glass: rgba(23, 32, 24, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-  :root[data-palette="midnight"]:not([data-theme="light"]) { --paper: #0E121A; --surface: #171D28; --mist: #202838; --sage: #8790A3; --deep: #E3C27A; --on-deep: #17130A; --ink: #ECEAE4; --muted: #9AA0AB; --honey: #E3C27A; --honey-soft: #3A3220; --hair: rgba(236, 234, 228, 0.13); --bar: rgba(14, 18, 26, 0.8); --glass: rgba(23, 29, 40, 0.94); --scrim: rgba(0, 0, 0, .5); color-scheme: dark; }
-}
+/* ---------- theme picker ---------- */
 .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; padding: 14px; }
-.theme-opt { display: grid; gap: 7px; justify-items: center; padding: 10px 6px 9px; border-radius: 14px; border: 1.5px solid transparent; font-size: 13px; color: var(--ink); text-align: center; }
 .theme-opt[aria-checked="true"] { border-color: var(--deep); background: var(--mist); }
-.theme-opt .chip3 { display: flex; width: 64px; height: 30px; border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 1px var(--hair); }
-.theme-opt .chip3 i { flex: 1; }
+.theme-grid { grid-template-columns: repeat(2, 1fr); }
+.theme-opt { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; font-weight: 600; font-size: 16px; }
+.theme-opt i { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 1px var(--hair); }
+.theme-opt[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--ring); }
+
+/* ---------- home ---------- */
+.navbar-inner { height: 56px; }
+.navbar.solid { background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.wordmark { font-family: var(--brand); font-size: 29px; line-height: 1.1; letter-spacing: 0; color: var(--ink); white-space: nowrap; transition: opacity .2s; }
+.navbar.compact .wordmark { opacity: 0; }
+.pearl-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--pearl); box-shadow: var(--drop); color: var(--w-ink); flex-shrink: 0; transition: transform .12s; }
+.pearl-btn:active { transform: scale(.94); }
+.pearl-btn svg { width: 20px; height: 20px; }
+.nav-right { padding-right: 6px; }
+.pearl { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; border-radius: 50%; background: var(--pearl); box-shadow: var(--drop); overflow: hidden; flex-shrink: 0; }
+.pearl img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+.widgets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(118px, 35%); grid-template-rows: 1fr 58px; gap: 11px; min-height: 222px; margin-top: 6px; }
+.widget { border-radius: 28px; background: linear-gradient(150deg, var(--w1), var(--w2)); box-shadow: var(--w-shadow); color: var(--w-ink); min-width: 0; }
+.w-today { grid-row: span 2; padding: 17px 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.w-today h2 { font-size: 19px; font-weight: 600; line-height: 1.2; padding-left: 4px; }
+.w-today p { font-size: 12.5px; font-weight: 500; color: var(--w-muted); padding-left: 4px; }
+.w-today .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.w-today .shot { color: var(--w-ink); font-size: 11.5px; gap: 6px; }
+.w-today .shot .pearl { width: 100%; max-width: 72px; padding: 4px; }
+.w-today .shot.empty .pearl { color: var(--w-muted); }
+.w-btn { height: 44px; border-radius: 16px; background: var(--w-btn); color: var(--w-btn-ink); font-size: 15px; font-weight: 600; transition: transform .12s, opacity .12s; }
+.w-btn:active { transform: scale(.98); opacity: .88; }
+.w-next { padding: 14px 6px 13px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; text-align: center; }
+.w-next .lab { font-size: 12.5px; font-weight: 500; color: var(--w-muted); max-width: 100%; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
+.w-next .count { grid-template: none; width: 78px; height: 78px; align-content: center; gap: 1px; }
+.w-next .count b { font-size: 28px; font-weight: 600; line-height: .95; font-variant-numeric: tabular-nums; }
+.w-next .count b.word { font-size: 16px; line-height: 1.1; }
+.w-next .count small { font-size: 11.5px; font-weight: 600; line-height: 1.1; }
+.w-next .date { font-size: 15px; font-weight: 600; line-height: 1.15; }
+.w-streak { border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--w-muted); white-space: nowrap; }
+.w-streak b { font-size: 22px; font-weight: 600; color: var(--w-ink); font-variant-numeric: tabular-nums; }
+.extras { display: grid; gap: 8px; margin-top: 12px; }
+
+.month-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 8px; }
+.month-title { font-size: 20px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.month-title small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.month-nav { display: flex; align-items: center; gap: 6px; }
+.month-nav .link { font-size: 14px; }
+.weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 8px; margin-bottom: 7px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.weeks { display: grid; gap: 9px; touch-action: pan-y; transition: opacity .18s, transform .18s; }
+.weeks.slide-l { opacity: 0; transform: translateX(-18px); }
+.weeks.slide-r { opacity: 0; transform: translateX(18px); }
+.wk { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 10px 8px 6px; border-radius: 22px; background: var(--strip); color: var(--w-ink); }
+.wk::before { content: ""; position: absolute; top: 30px; height: 1.5px; background: var(--strip-line); left: calc(8px + (100% - 16px) * var(--a)); right: calc(8px + (100% - 16px) * var(--b)); }
+.dy { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; font-variant-numeric: tabular-nums; transition: transform .12s; }
+.dy:active { transform: scale(.93); }
+.dy .pearl { width: 42px; height: 42px; padding: 3.5px; }
+.dy.gap .pearl { background: var(--strip); box-shadow: inset 0 0 0 1.5px var(--strip-line); }
+.dy.planned .pearl { background: var(--pearl-plan); }
+.dy.today .pearl { box-shadow: 0 0 0 2px var(--strip), 0 0 0 4px var(--ring); }
+.dy .num { font-size: 11.5px; font-weight: 500; line-height: 12px; margin-top: 5px; }
+.dy.today .num, .dy.planned .num { font-weight: 700; }
+.dots { display: flex; gap: 2px; align-items: center; justify-content: center; height: 10px; }
+.dots i, .legend i { display: block; box-sizing: border-box; width: 7px; height: 7px; border-radius: 50%; }
+.legend i { width: 8px; height: 8px; }
+.dots i.full, .legend i.full { background: var(--c); }
+.dots i.spot, .legend i.spot { background: linear-gradient(90deg, var(--c) 50%, transparent 50%); border: 1px solid var(--c); }
+.dots i.due, .legend i.due { border: 1.8px solid var(--c); }
+.dots i.ar, .legend i.ar { width: 6px; height: 6px; border-radius: 1.5px; border: 1.5px solid var(--c); transform: rotate(45deg); }
+.dots i.ar.on, .legend i.ar.on { background: var(--c); }
+.month-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; min-height: 44px; }
+.month-foot .link { font-size: 14px; white-space: nowrap; padding: 0 2px; margin-left: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.today-foot { margin-top: 8px; }
+
+/* ---------- round photos ---------- */
+.shot { position: relative; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1; transition: transform .12s; }
+.shot:active { transform: scale(.96); }
+.shot .pearl { width: 100%; aspect-ratio: 1; padding: 5px; }
+.shot.empty { color: var(--muted); padding: 0; gap: 7px; }
+.shot.empty .pearl { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sage); color: var(--deep); }
+.shot.empty svg { width: 42%; height: 42%; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+.slot-tip { color: var(--muted); font-size: 14px; margin: 14px 2px 0; }
+.shot .pick { position: absolute; top: 4%; right: 4%; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(0, 0, 0, .35); display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; }
+.shot.picked .pearl { box-shadow: 0 0 0 3px var(--ring); }
+.shot.picked .pick { background: var(--w-btn); }
+
+/* compare: both photos share one circle, split by the slider */
+.cmp-ring { width: 100%; max-width: 440px; margin: 6px auto 0; padding: 8px; border-radius: 50%; background: var(--pearl); box-shadow: var(--drop); }
+.cmp { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; touch-action: none; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cmp .top { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.cmp .divider { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.cmp .knob { position: absolute; top: 50%; left: var(--x, 50%); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); display: grid; place-items: center; color: #333; pointer-events: none; }
+.cmp .knob svg { width: 20px; height: 20px; }
+.cmp-dates { display: flex; justify-content: space-between; margin: 16px 8px 0; color: var(--muted); font-size: 14px; }
+.cmp-dates span { display: grid; gap: 1px; }
+.cmp-dates span:last-child { text-align: right; }
+.cmp-dates strong { color: var(--ink); font-size: 17px; font-weight: 600; }
+.cmp-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+/* camera */
+.cam { position: fixed; inset: 0; z-index: 80; background: #120D1C; color: #fff; display: flex; flex-direction: column; padding: calc(var(--safe-top) + 4px) 0 calc(var(--safe-bottom) + 18px); }
+.cam-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 12px; min-height: 48px; }
+.cam-bar .link { color: #fff; }
+.cam-bar .link:first-child { justify-self: start; }
+.cam-bar .link:last-child { justify-self: end; }
+.cam-stage { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.cam-box { position: relative; aspect-ratio: 3 / 4; width: min(100vw, 54vh, 460px); overflow: hidden; }
+.cam-box video, .cam-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam-box.mirror video, .cam-box.mirror canvas { transform: scaleX(-1); }
+.cam-ring { position: absolute; left: 6px; right: 6px; top: 50%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 100vmax rgba(18, 13, 28, .88); pointer-events: none; }
+.cam-tip { text-align: center; font-size: 15px; color: rgba(255, 255, 255, .82); padding: 10px 24px 14px; min-height: 48px; }
+.cam-foot { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 78px; padding: 0 20px; }
+.shutter { width: 74px; height: 74px; border-radius: 50%; background: var(--pearl); box-shadow: 0 0 0 4px #120D1C, 0 0 0 7px #fff; transition: transform .12s; }
+.shutter:active { transform: scale(.92); }
+.shutter:disabled { opacity: .35; }
+.cam-again { background: rgba(255, 255, 255, .16); color: #fff; flex: 1; max-width: 200px; }
+.cam-use { background: #fff; color: #2B2145; flex: 1; max-width: 200px; }
+.cam-fail { padding: 24px; text-align: center; display: grid; gap: 16px; justify-items: center; max-width: 340px; }
+
+/* tab bar */
+.tabbar nav { max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; height: var(--tabbar); padding: 5px 0; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 14px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.tab svg { width: 23px; height: 23px; }
+.tab svg .fill { fill: transparent; }
+.tab[aria-selected="true"] { color: var(--deep); background: var(--mist); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
@@ -646,9 +632,9 @@ body.kb-open .tabbar { visibility: hidden; }
   <div class="scroller" id="scroller">
     <header class="navbar" id="navbar">
       <div class="navbar-inner">
-        <span class="nav-left"><span class="wordmark" id="wordmark">Skin Diary</span><button class="today-pill" id="thisMonthBtn" data-act="this-month" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg>Today</button></span>
+        <span class="nav-left"><span class="wordmark" id="wordmark">Skin Diary</span></span>
         <span class="nav-title" id="navTitle"></span>
-        <span class="nav-right"><button class="streak-pill" id="streakPill" data-act="streak-info" hidden></button><button class="icon-btn" data-act="open-settings" aria-label="Settings and backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="7.6" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="16.4" cy="12" r=".9" fill="currentColor"/></svg></button></span>
+        <span class="nav-right"><button class="pearl-btn" data-act="open-settings" aria-label="Settings, theme and backup"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/></svg></button></span>
       </div>
     </header>
 
@@ -658,17 +644,19 @@ body.kb-open .tabbar { visibility: hidden; }
       <!-- CALENDAR -->
       <main id="view-calendar" data-view="calendar">
         <div id="installTip"></div>
+        <section id="todayPanel" aria-label="Today"></section>
         <div class="month-head">
-          <div class="month-title" id="calTitle"><span class="year" id="monthYear">2026</span><h1 id="monthName">October</h1></div>
+          <h2 class="month-title" id="calTitle"><span id="monthName">October</span> <small id="monthYear">2026</small></h2>
           <div class="month-nav">
-            <button class="icon-btn" data-act="prev-month" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg></button>
-            <button class="icon-btn" data-act="next-month" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18l6-6-6-6"/></svg></button>
+            <button class="link bold" id="thisMonthBtn" data-act="this-month" hidden>Today</button>
+            <button class="pearl-btn" data-act="prev-month" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg></button>
+            <button class="pearl-btn" data-act="next-month" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18l6-6-6-6"/></svg></button>
           </div>
         </div>
         <div class="weekdays" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-        <div class="grid" id="grid"></div>
-        <div class="legend" id="legend"></div>
-        <section class="today-panel" id="todayPanel" aria-label="Today"></section>
+        <div class="weeks" id="grid"></div>
+        <div class="month-foot"><div class="legend" id="legend"></div><button class="link bold" id="fullMonthBtn" data-act="toggle-month"></button></div>
+        <div id="homeFoot"></div>
       </main>
 
       <!-- PHOTOS -->
@@ -774,11 +762,20 @@ body.kb-open .tabbar { visibility: hidden; }
   <div class="viewer-img" id="viewerStage"><img id="viewerImg" alt=""></div>
   <div class="vfoot">
     <button class="icon-btn" data-act="delete-photo" aria-label="Delete photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.5h6V7"/></svg></button>
-    <label for="cameraInput" class="link bold" id="viewerRetake">Retake</label>
+    <button class="link bold" data-act="open-camera" id="viewerRetake">Retake</button>
     <button class="link bold" data-act="viewer-open-day" id="viewerOpenDay">Open day</button>
   </div>
 </div>
 
+
+<!-- CAMERA: round frame, so what's inside the circle is what the diary shows -->
+<div class="cam" id="cam" role="dialog" aria-modal="true" aria-labelledby="camTitle" hidden>
+  <div class="cam-bar"><button class="link bold" data-act="close-camera">Cancel</button><strong id="camTitle"></strong><button class="link bold" data-act="flip-camera" id="camFlip">Flip</button></div>
+  <div class="cam-stage"><div class="cam-box" id="camBox"><video id="camVideo" playsinline muted autoplay></video><canvas id="camShot" hidden></canvas><span class="cam-ring" aria-hidden="true"></span></div>
+    <div class="cam-fail" id="camFail" hidden><p id="camFailMsg"></p><label for="cameraInput" class="btn btn-primary" id="camNative">Use the iPhone camera</label></div></div>
+  <p class="cam-tip" id="camTip"></p>
+  <div class="cam-foot"><button class="shutter" id="camSnap" data-act="snap" aria-label="Take photo"></button><button class="btn cam-again" id="camAgain" data-act="cam-again" hidden>Retake</button><button class="btn cam-use" id="camUse" data-act="cam-use" hidden>Use photo</button></div>
+</div>
 
 <input type="file" id="cameraInput" accept="image/*" capture="user" hidden>
 <input type="file" id="libraryInput" accept="image/*" multiple hidden>
@@ -817,16 +814,17 @@ const secShort = s => s < 60 ? `${s}s` : (s % 60 ? `${Math.floor(s / 60)}m${s % 
 const clock = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
 const relDay = k => { const d = diffDays(todayKey(), k); if (d === 0) return 'today'; if (d === 1) return 'tomorrow'; if (d === -1) return 'yesterday'; if (d > 1 && d < 7) return fmt(k, { weekday: 'long' }); return fmtShort(k); };
 const COLORS = ['--p1', '--p2', '--p3', '--p4', '--p5', '--p6'];
-const THEMES = {"sage": {"label": "Sage & Honey", "chip": ["#EEF2EA", "#3D5C48", "#B27E33"]}, "mono": {"label": "Black & White", "chip": ["#F4F4F3", "#111111", "#111111"]}, "carbon": {"label": "Carbon & Orange", "chip": ["#141516", "#FF8A3D", "#FF8A3D"]}, "navy": {"label": "Navy", "chip": ["#F1F3F6", "#1B2F4E", "#C98A2E"]}, "slate": {"label": "Slate & Teal", "chip": ["#EEF0F2", "#2F3B47", "#2F8E9E"]}, "forest": {"label": "Forest", "chip": ["#ECEEE7", "#223826", "#A8743A"]}, "midnight": {"label": "Midnight & Gold", "chip": ["#0E121A", "#E3C27A", "#E3C27A"]}};
+const THEMES = { lilac: { label: 'Lilac', chip: ['#E6DBF7', '#553A9C'] }, choc: { label: 'Chocolate', chip: ['#2A1A14', '#FCF4E6'] } };
+const themeId = id => THEMES[id] ? id : 'lilac'; // themes from older versions fall back to Lilac
 function applyTheme(id) {
-  if (!THEMES[id]) id = 'sage';
-  if (id === 'sage') delete document.documentElement.dataset.palette; else document.documentElement.dataset.palette = id;
+  id = themeId(id);
+  if (id === 'lilac') delete document.documentElement.dataset.palette; else document.documentElement.dataset.palette = id;
   try { localStorage.setItem('sd-palette', id); } catch (e) {}
   requestAnimationFrame(() => { const c = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(); if (c) $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', c)); });
 }
 function themeHTML() {
-  const cur = THEMES[S.meta.theme] ? S.meta.theme : 'sage';
-  return `<div><p class="group-label">Theme</p><div class="group"><div class="theme-grid" role="radiogroup" aria-label="Theme">${Object.entries(THEMES).map(([id, t]) => `<button class="theme-opt" role="radio" aria-checked="${cur === id}" data-act="set-theme" data-v="${id}"><span class="chip3">${t.chip.map(c => `<i style="background:${c}"></i>`).join('')}</span>${esc(t.label)}</button>`).join('')}</div></div><p class="group-foot">Each theme follows your iPhone's light or dark mode. Carbon and Midnight are always dark.</p></div>`;
+  const cur = themeId(S.meta.theme);
+  return `<div><p class="group-label">Colour theme</p><div class="group"><div class="theme-grid" role="radiogroup" aria-label="Colour theme">${Object.entries(THEMES).map(([id, t]) => `<button class="theme-opt" role="radio" aria-checked="${cur === id}" data-act="set-theme" data-v="${id}"><i style="background:linear-gradient(135deg,${t.chip[0]} 50%,${t.chip[1]} 50%)"></i>${esc(t.label)}</button>`).join('')}</div></div></div>`;
 }
 const PRODUCT_COLORS = [...COLORS,
   '#D64545', '#E8705A', '#F08C4A', '#E9A23B', '#D4B13A', '#A8B83A', '#6BAA4F', '#3E9B6A', '#2F9C95', '#2B8CB8',
@@ -858,7 +856,6 @@ const FACE = {
   front: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9.6" rx="4.6" ry="5.8"/><path d="M4.8 21c.9-3.3 3.6-5 7.2-5s6.3 1.7 7.2 5"/></svg>',
   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 6.2C15 4 12 3.4 9.7 4.5 7.8 5.4 7 7.3 7.1 9.1l-1.5 2.3 1.5.5v1.9c0 1 .9 1.7 1.9 1.5l1.3-.2V20M16.6 6.2c1.3 1.9 1.3 4.6.1 6.6-.6 1-1 2-1 3.4V20"/></svg>',
   right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="matrix(-1 0 0 1 24 0)"><path d="M16.6 6.2C15 4 12 3.4 9.7 4.5 7.8 5.4 7 7.3 7.1 9.1l-1.5 2.3 1.5.5v1.9c0 1 .9 1.7 1.9 1.5l1.3-.2V20M16.6 6.2c1.3 1.9 1.3 4.6.1 6.6-.6 1-1 2-1 3.4V20"/></g></svg>',
-  sprout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-6.5 7-6.5 0 4.5-2.8 6.5-7 6.5zM12 14c0-3.4-2.2-5.5-6-5.5 0 3.8 2.4 5.5 6 5.5z" fill="currentColor"/></svg>',
 };
 const ANGLES = [{ key: 'front', label: 'Front' }, { key: 'left', label: 'Left side' }, { key: 'right', label: 'Right side' }];
 const ANGLE_KEYS = ANGLES.map(a => a.key);
@@ -1046,13 +1043,6 @@ function streakInfo() {
   for (const d of days) { run = prev && diffDays(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; }
   return { cur, best: Math.max(best, cur), todayDone: has(tk) };
 }
-function renderStreakPill() {
-  const { cur } = streakInfo(); const pill = $('#streakPill');
-  pill.hidden = cur < 1;
-  pill.innerHTML = `${FACE.sprout}${cur}`;
-  pill.setAttribute('aria-label', `${cur}-day photo streak`);
-}
-
 /* ================= images ================= */
 async function loadBitmap(file) {
   if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { try { return await createImageBitmap(file); } catch (e2) {} } }
@@ -1111,16 +1101,16 @@ async function deletePhoto(id, k) {
 function photoSheet(k, angle) {
   S.photoTarget = { day: k, angle };
   const w = document.createElement('div'); w.className = 'as-wrap';
-  w.innerHTML = `<div class="as" role="dialog" aria-modal="true" aria-labelledby="psT"><div class="as-group"><div class="as-head"><strong id="psT">${esc(angleLabel(angle))} photo</strong><span>${esc(fmtLong(k))}</span></div><label for="cameraInput" class="as-btn" style="display:grid;place-items:center" data-photo-day="${k}" data-angle="${angle}">Take Photo</label><label for="libraryInput" class="as-btn" style="display:grid;place-items:center;border-top:.5px solid var(--hair)" data-photo-day="${k}" data-angle="${angle}">Choose from Library</label></div><button class="as-btn cancel">Cancel</button></div>`;
+  w.innerHTML = `<div class="as" role="dialog" aria-modal="true" aria-labelledby="psT"><div class="as-group"><div class="as-head"><strong id="psT">${esc(angleLabel(angle))} photo</strong><span>${esc(fmtLong(k))}</span></div><button class="as-btn" data-act="open-camera" data-day="${k}" data-angle="${angle}">Take Photo</button><label for="libraryInput" class="as-btn" style="display:grid;place-items:center;border-top:.5px solid var(--hair)" data-photo-day="${k}" data-angle="${angle}">Choose from Library</label></div><button class="as-btn cancel">Cancel</button></div>`;
   const close = () => { w.classList.remove('show'); setTimeout(() => w.remove(), reduceMotion() ? 0 : 320); };
-  w.addEventListener('click', e => { if (e.target.closest('label')) { setTimeout(close, 50); return; } if (e.target === w || e.target.closest('.cancel')) close(); });
+  w.addEventListener('click', e => { if (e.target.closest('label, [data-act]')) { setTimeout(close, 50); return; } if (e.target === w || e.target.closest('.cancel')) close(); });
   document.body.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('show')));
 }
-function slotsHTML(k, small) {
-  return `<div class="slots ${small ? 'today-slots' : ''}">${ANGLES.map(({ key, label }) => {
-    const p = slotPhoto(k, key);
-    if (p) return `<button class="slot" data-act="view-photo" data-id="${p.id}" data-day="${k}" aria-label="${esc(label)} photo"><img src="${p.url}" alt=""><span class="tag">${small ? esc(label.split(' ')[0]) : esc(label)}</span></button>`;
-    return `<button class="slot empty" data-act="slot-menu" data-day="${k}" data-angle="${key}" aria-label="Add ${esc(label)} photo">${FACE[key]}${small ? `<small>${esc(label.split(' ')[0])}</small>` : `${esc(label)}<small>Add</small>`}</button>`;
+function slotsHTML(k) {
+  return `<div class="slots">${ANGLES.map(({ key, label }) => {
+    const p = slotPhoto(k, key), short = esc(label.split(' ')[0]);
+    if (p) return `<button class="shot" data-act="view-photo" data-id="${p.id}" data-day="${k}" aria-label="${esc(label)} photo"><span class="pearl"><img src="${p.url}" alt=""></span>${short}</button>`;
+    return `<button class="shot empty" data-act="slot-menu" data-day="${k}" data-angle="${key}" aria-label="Add ${esc(label)} photo"><span class="pearl">${FACE[key]}</span>${short}</button>`;
   }).join('')}</div>`;
 }
 async function fullURL(id) { const rec = await store.get('photos', id); return rec ? URL.createObjectURL(rec.blob) : null; }
@@ -1196,104 +1186,119 @@ const TITLE_EL = { calendar: '#calTitle', photos: '#photosTitle', products: '#pr
 function updateNav() {
   const sc = $('#scroller'); const el = $(TITLE_EL[S.view]); if (!el) return;
   const limit = el.offsetTop + el.offsetHeight - 44 - (parseFloat(getComputedStyle($('#navbar')).paddingTop) || 0);
-  $('#navbar').classList.toggle('compact', sc.scrollTop > Math.max(4, limit));
+  $('#navbar').classList.toggle('compact', sc.scrollTop > Math.max(4, limit)); $('#navbar').classList.toggle('solid', sc.scrollTop > 4);
   $('#navTitle').textContent = TITLES[S.view]();
   // "Today" only appears on the calendar when you've moved away from this month
   const n = new Date(); const away = S.view === 'calendar' && (S.month.y !== n.getFullYear() || S.month.m !== n.getMonth());
-  $('#thisMonthBtn').hidden = !away; $('#wordmark').hidden = away;
+  $('#thisMonthBtn').hidden = !away; $('#wordmark').hidden = S.view !== 'calendar';
 }
 let navRaf = 0;
 $('#scroller').addEventListener('scroll', () => { if (!navRaf) navRaf = requestAnimationFrame(() => { navRaf = 0; updateNav(); }); }, { passive: true });
 
 /* ================= calendar ================= */
 function renderCalendar() {
-  const { y, m } = S.month; const tk = todayKey();
+  const { y, m } = S.month; const tk = todayKey(); const now = new Date();
   const first = new Date(y, m, 1);
   $('#monthName').textContent = first.toLocaleDateString(undefined, { month: 'long' });
   $('#monthYear').textContent = y;
   const offset = (first.getDay() + 6) % 7, daysIn = new Date(y, m + 1, 0).getDate();
-  const from = keyOf(first), to = keyOf(new Date(y, m, daysIn));
   const tracked = sortedProducts().filter(p => p.tracked);
-  const prodMap = new Map(S.products.map(p => [p.id, p]));
+  // one reintroduced product uses the theme's colour; with several, each keeps its own so they can be told apart
+  const markOf = p => tracked.length > 1 ? colorCss(p.color) : 'var(--mark)';
+  // Weeks run early to late. By default three are shown: this week and the two before it, kept inside the month.
+  const rows = Math.ceil((offset + daysIn) / 7), here = (y - now.getFullYear()) * 12 + m - now.getMonth();
+  const thisRow = Math.floor((offset + now.getDate() - 1) / 7);
+  const from = S.fullMonth ? 0 : Math.max(0, Math.min(rows - 3, here < 0 ? rows - 3 : here > 0 ? 0 : thisRow - 2));
+  const to = S.fullMonth ? rows : Math.min(rows, from + 3);
   let html = '';
-  for (let i = 0; i < offset; i++) html += '<span class="cell blank" aria-hidden="true"></span>';
-  for (let d = 1; d <= daysIn; d++) {
-    const k = keyOf(new Date(y, m, d)); const day = S.days.get(k); const ph = photosOn(k);
-    const cls = ['cell']; if (k === tk) cls.push('today'); if (k > tk) cls.push('future'); if (ph.length) cls.push('has-photo');
-    let dots = '', n = 0, planned = [];
-    const usedIds = day && day.used ? Object.keys(day.used).filter(id => prodMap.has(id)) : [];
-    for (const p of tracked) {
-      const um = usedMode(p, k);
-      if (um) dots += `<i class="tk ${um}" style="--c:${colorCss(p.color)}"></i>`;
-      else if (k >= tk && !usedEntry(p, k)) { const m = modeFor(p, k); if (m && phaseAt(p, k)) { dots += `<i class="due ${m}" style="--c:${colorCss(p.color)}"></i>`; planned.push(MODES[m].toLowerCase()); } }
-      for (const a of areasOf(p)) {
-        if (areaUsed(p, a, k)) dots += `<i class="ar on" style="--c:${colorCss(p.color)}"></i>`;
-        else if (k >= tk && areaPlanned(a, k)) { dots += `<i class="ar" style="--c:${colorCss(p.color)}"></i>`; planned.push(a.name.toLowerCase()); }
-      }
+  for (let w = from; w < to; w++) {
+    let cells = '', before = 0, after = 0;
+    for (let c = 0; c < 7; c++) {
+      const d = w * 7 + c - offset + 1;
+      if (d < 1) { before++; cells += '<span></span>'; continue; }
+      if (d > daysIn) { after++; cells += '<span></span>'; continue; }
+      cells += dayCell(keyOf(new Date(y, m, d)), d, tk, tracked, markOf);
     }
-    for (const pid of usedIds) { const p = prodMap.get(pid); if (p.tracked) continue; if (n++ >= 3) break; dots += `<i style="--c:${colorCss(p.color)}"></i>`; }
-    if (day && day.notes) dots += '<i class="note"></i>';
-    const label = [fmtLong(k), ph.length ? 'photo' : '', usedIds.length ? `${usedIds.length} product${usedIds.length > 1 ? 's' : ''}` : '', day && day.notes ? 'note' : '', planned.length ? planned.join(' and ') + ' planned' : ''].filter(Boolean).join(', ');
-    html += `<button class="${cls.join(' ')}" data-act="open-day" data-day="${k}" aria-label="${esc(label)}">${ph.length ? `<img src="${coverOf(k).url}" alt="" loading="lazy" decoding="async">` : ''}<span class="num">${d}</span><span class="dots">${dots}</span></button>`;
+    html += `<div class="wk" style="--a:${((before + .5) / 7).toFixed(4)};--b:${((after + .5) / 7).toFixed(4)}">${cells}</div>`;
   }
   $('#grid').innerHTML = html;
-  const lt = [...tracked].sort((a, b) => planOf(b).start < planOf(a).start ? -1 : 1)[0]; const lc = lt ? colorCss(lt.color) : '';
-  $('#legend').innerHTML = (tracked.length ? `<span><i class="tk full" style="--c:${lc}"></i>Full face</span><span><i class="tk spot" style="--c:${lc}"></i>Spot test</span><span><i class="due full" style="--c:${lc}"></i>Planned</span>${tracked.some(p => areasOf(p).length) ? `<span><i class="ar on" style="--c:${lc}"></i>Test area</span>` : ''}` : '') + `<span><i class="prod"></i>Products</span><span><i class="note"></i>Note</span>`;
+  $('#legend').innerHTML = tracked.length ? `<span><i class="full" style="--c:var(--mark-key)"></i>Full face</span><span><i class="spot" style="--c:var(--mark-key)"></i>Spot test</span><span><i class="due" style="--c:var(--mark-key)"></i>Planned</span>${tracked.some(p => areasOf(p).length) ? '<span><i class="ar on" style="--c:var(--mark-key)"></i>Test area</span>' : ''}` : '';
+  $('#fullMonthBtn').textContent = S.fullMonth ? 'Show less' : 'Full month';
   renderToday(); renderInstallTip(); updateNav();
 }
-function renderToday() {
-  const tk = todayKey(); const day = dayOf(tk); const ph = photosOn(tk);
-  const usedN = Object.keys(day.used || {}).filter(id => productById(id)).length;
-  const st = streakInfo(); const missing = missingAngles(tk);
-  let plan = '';
-  for (const p of sortedProducts().filter(p => p.tracked)) {
-    const um = usedMode(p, tk), m = modeFor(p, tk), nx = nextPlanned(p, tk), at = phaseAt(p, tk);
-    const nextTxt = nx ? `Next: ${MODES[nx.m].toLowerCase()} ${relDay(nx.k)}.` : '';
-    let t, s, mark = '', btn = '';
-    const np = nightPlan(p, tk), e = usedEntry(p, tk), w = whenWord(p);
-    const avoidTxt = (Array.isArray(p.avoid) ? p.avoid : []).map(productById).filter(Boolean).map(q => q.name);
-    const noTxt = avoidTxt.length && (np.any || e) ? ` No ${avoidTxt.join(' or ')} ${w}.` : '';
-    if (areasOf(p).length && (np.inc.length || (e && Array.isArray(e.areas) && e.areas.length))) {
-      if (e) { const did = [e.mode && e.mode !== 'none' ? MODES[MODES[e.mode] ? e.mode : 'full'].toLowerCase() : '', ...areasOf(p).filter(a => (e.areas || []).includes(a.id)).map(a => a.name.toLowerCase())].filter(Boolean); t = `${esc(p.name)}: ${esc(did.join(' + '))} done`; s = esc(noTxt.trim()); }
-      else if (np.face) { t = `${esc(p.name)}: ${MODES[np.face].toLowerCase()} + ${esc(names(np.inc).toLowerCase())} ${w}`; s = esc(`${np.out.length ? `Leave out ${names(np.out).toLowerCase()}.` : ''}${noTxt}`.trim()); btn = `<button class="btn btn-primary btn-small" data-act="open-day" data-day="${tk}">Log</button>`; }
-      else { t = `${esc(p.name)}: ${esc(names(np.inc).toLowerCase())} only ${w}`; s = esc(`Leave the rest of your face out.${noTxt}`); btn = `<button class="btn btn-primary btn-small" data-act="open-day" data-day="${tk}">Log</button>`; }
-      plan += `<div class="plan-line" style="--c:${colorCss(p.color)}"><span class="mark"></span><div class="txt"><strong>${t}</strong><span>${s}</span></div>${btn}</div>`;
-      continue;
+/* One day: a photo in a pearl, the date, and marks for the product being reintroduced. Other products and notes show when the day is opened. */
+function dayCell(k, d, tk, tracked, markOf) {
+  const day = S.days.get(k), ph = photosOn(k), planned = [], cls = ['dy']; let dots = '';
+  for (const p of tracked) {
+    const c = markOf(p), um = usedMode(p, k);
+    if (um) dots += `<i class="${um}" style="--c:${c}"></i>`;
+    else if (k >= tk && !usedEntry(p, k)) { const m = modeFor(p, k); if (m && phaseAt(p, k)) { dots += `<i class="due" style="--c:${c}"></i>`; planned.push(MODES[m].toLowerCase()); } }
+    for (const a of areasOf(p)) {
+      if (areaUsed(p, a, k)) dots += `<i class="ar on" style="--c:${c}"></i>`;
+      else if (k >= tk && !usedEntry(p, k) && areaPlanned(a, k)) { dots += `<i class="ar" style="--c:${c}"></i>`; planned.push(a.name.toLowerCase()); }
     }
-    if (!at) { mark = 'rest'; t = `${esc(p.name)} starts ${esc(relDay(planOf(p).start))}`; s = nx ? `First: ${MODES[nx.m].toLowerCase()}.` : ''; }
-    else if (um) { t = `${esc(p.name)}: ${MODES[um].toLowerCase()} done`; s = `${esc(phaseProgress(p, tk))}. ${nextTxt}${esc(noTxt)}`; }
-    else if (m) { t = `${esc(p.name)}: ${MODES[m].toLowerCase()} ${w}`; s = esc(`${np.out.length ? `Leave out ${names(np.out).toLowerCase()}. ` : ''}${phaseProgress(p, tk)}.${noTxt}`); btn = `<button class="btn btn-primary btn-small" data-act="open-day" data-day="${tk}">Log</button>`; }
-    else { mark = 'rest'; t = `${esc(p.name)}: rest day`; const na = areasOf(p).map(a => ({ a, nx: nextPlanned(a, tk) })).filter(x => x.nx); s = nextTxt + na.map(x => ` ${x.a.name}: ${relDay(x.nx.k)}.`).join(''); }
-    plan += `<div class="plan-line" style="--c:${colorCss(p.color)}"><span class="mark ${mark}"></span><div class="txt"><strong>${t}</strong><span>${s}</span></div>${btn}</div>`;
   }
-  for (const p of sortedProducts().filter(p => p.tracked)) {
+  if (k === tk) cls.push('today');
+  if (planned.length) cls.push('planned'); else if (k < tk && !ph.length) cls.push('gap');
+  const usedN = day && day.used ? Object.keys(day.used).filter(productById).length : 0;
+  const label = [fmtLong(k), ph.length ? 'photo' : '', usedN ? `${usedN} product${usedN > 1 ? 's' : ''}` : '', day && day.notes ? 'note' : '', planned.length ? planned.join(' and ') + ' planned' : ''].filter(Boolean).join(', ');
+  return `<button class="${cls.join(' ')}" data-act="open-day" data-day="${k}" aria-label="${esc(label)}"><span class="pearl">${ph.length ? `<img src="${coverOf(k).url}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="num">${d}</span><span class="dots">${dots}</span></button>`;
+}
+/* The next day a reintroduced product is due, counting today until it's logged */
+function nextUse(p) {
+  let k = todayKey(); if (usedEntry(p, k)) k = addDays(k, 1);
+  for (let i = 0; i < 400; i++, k = addDays(k, 1)) if (nightPlan(p, k).any) return k;
+  return null;
+}
+const RETINOID_RE = /retin|adapalene|differin|epiduo|tazarotene/i;
+function nextWidget(tracked) {
+  const list = tracked.map(p => ({ p, k: nextUse(p) })).filter(x => x.k).sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
+  if (!list.length) {
+    const p = tracked[0];
+    return { p: null, html: `<button class="widget w-next" ${p ? `data-act="open-product" data-pid="${p.id}"` : 'data-act="tab" data-tab="products"'}><span class="lab">${p ? esc(p.name) : 'Next retinoid'}</span><span class="pearl count">${p ? '<b>–</b>' : ICON.plus.replace('<svg', '<svg width="26" height="26"')}</span><span class="date">${p ? 'No date set' : 'Add a plan'}</span></button>` };
+  }
+  const { p, k } = list[0], n = diffDays(todayKey(), k), night = routineOf(p) === 'pm';
+  const what = RETINOID_RE.test(p.name) ? 'retinoid' : p.name;
+  const count = n === 0 ? `<b class="word">${night ? 'Tonight' : 'Today'}</b>` : `<b>${n}</b><small>${night ? 'night' : 'day'}${n === 1 ? '' : 's'}</small>`;
+  const date = fmtShort(k).replace(/,/g, '');
+  return { p, html: `<button class="widget w-next" ${n === 0 ? `data-act="open-day" data-day="${k}"` : `data-act="open-product" data-pid="${p.id}"`} aria-label="Next ${esc(what)}: ${esc(date)}"><span class="lab">Next ${esc(what)}</span><span class="pearl count">${count}</span><span class="date">${esc(date)}</span></button>` };
+}
+function renderToday() {
+  const tk = todayKey(); const st = streakInfo(); const tracked = sortedProducts().filter(p => p.tracked);
+  const next = nextWidget(tracked);
+  const shots = ANGLES.map(({ key, label }) => {
+    const p = slotPhoto(tk, key), short = esc(label.split(' ')[0]);
+    return p ? `<button class="shot" data-act="view-photo" data-id="${p.id}" data-day="${tk}" aria-label="${esc(label)} photo"><span class="pearl"><img src="${p.url}" alt=""></span>${short}</button>`
+      : `<button class="shot empty" data-act="slot-menu" data-day="${tk}" data-angle="${key}" aria-label="Add ${esc(label)} photo"><span class="pearl">${FACE[key]}</span>${short}</button>`;
+  }).join('');
+  // Lines under the widgets appear only when there's something the countdown can't say
+  let extra = '';
+  for (const p of tracked) {
+    const np = nightPlan(p, tk), e = usedEntry(p, tk), w = whenWord(p);
+    if (!np.any && !e) continue;
+    const avoid = (Array.isArray(p.avoid) ? p.avoid : []).map(productById).filter(Boolean).map(q => q.name);
+    const parts = [];
+    if (!e && np.face && np.inc.length) parts.push(`Includes ${names(np.inc).toLowerCase()}.`);
+    if (!e && np.face && np.out.length) parts.push(`Leave out ${names(np.out).toLowerCase()}.`);
+    if (!e && !np.face) parts.push(`${names(np.inc)} only. Leave the rest of your face out.`);
+    if (avoid.length) parts.push(`No ${avoid.join(' or ')} ${w}.`);
+    if (!parts.length && (e || p === next.p)) continue;
+    const title = e ? `${p.name} is logged` : `${p.name} ${w}`;
+    extra += `<div class="plan-line" style="--c:${tracked.length > 1 ? colorCss(p.color) : 'var(--honey)'}"><span class="mark"></span><div class="txt"><strong>${esc(title)}</strong><span>${esc(parts.join(' ') || MODES[np.face] + '.')}</span></div></div>`;
+  }
+  for (const p of tracked) {
     const up = upcomingStage(p, tk); if (!up) continue;
     const when = up.left === 0 ? 'today' : up.left === 1 ? 'tomorrow' : relDay(up.start);
-    plan += `<div class="plan-line gate" style="--c:${colorCss(p.color)}"><span class="mark"></span><div class="txt"><strong>Next stage ${esc(when)}: ${esc(MODES[up.next.mode].toLowerCase())}, ${esc(nightify(freqText(up.next), p))}</strong><span>${up.at.ph.note ? `Move on only if: ${esc(up.at.ph.note.replace(/\.$/, ''))}.` : 'Move on only if your skin is calm.'} If not, stay where you are.</span></div><button class="btn btn-tinted btn-small" data-act="hold-phase" data-pid="${p.id}">Not ready</button></div>`;
+    extra += `<div class="plan-line gate"><span class="mark"></span><div class="txt"><strong>Next stage ${esc(when)}: ${esc(MODES[up.next.mode].toLowerCase())}, ${esc(nightify(freqText(up.next), p))}</strong><span>${up.at.ph.note ? `Move on only if: ${esc(up.at.ph.note.replace(/\.$/, ''))}.` : 'Move on only if your skin is calm.'} If not, stay where you are.</span></div><button class="btn btn-tinted btn-small" data-act="hold-phase" data-pid="${p.id}">Not ready</button></div>`;
   }
+  $('#todayPanel').innerHTML = `<div class="widgets">
+      <div class="widget w-today"><div><h2>Today</h2><p>${esc(fmtShort(tk).replace(/,/g, ''))}</p></div><div class="shots">${shots}</div><button class="w-btn" data-act="open-day" data-day="${tk}">Open day</button></div>
+      ${next.html}
+      <button class="widget w-streak" data-act="streak-info" aria-label="${st.cur}-day photo streak"><b>${st.cur}</b>day streak</button>
+    </div>${extra ? `<div class="extras">${extra}</div>` : ''}`;
   const nPhotos = [...S.thumbs.values()].reduce((a, l) => a + l.length, 0);
   const lb = S.meta.lastBackup; const since = lb ? diffDays(lb, tk) : null;
-  const backupNote = nPhotos >= 5 && (since === null || since >= 14) ? `<p class="today-foot">${since === null ? 'Your photos are only on this phone.' : `Last backup was ${since} days ago.`} <button data-act="open-settings">Back up now</button></p>` : '';
-  // last 7 days, oldest first
-  let week = '', dots = '';
-  for (let i = 6; i >= 0; i--) { const k = addDays(tk, -i); week += `<b>${esc(fmt(k, { weekday: 'narrow' }))}</b>`; dots += `<i class="${photosOn(k).length ? 'on' : ''} ${i === 0 ? 'today' : ''}"></i>`; }
-  const sTitle = st.cur ? `${st.cur}-day streak` : 'Start a streak';
-  const sSub = st.cur
-    ? (st.todayDone ? (missing.length ? `${3 - missing.length} of 3 photos in today.` : 'All 3 photos in today.') : 'Take today\'s photos to keep it going.')
-    : 'Take today\'s photos to begin.';
-  const best = st.best > st.cur ? ` Best: ${st.best} days.` : '';
-  const next = missing[0];
-  $('#todayPanel').innerHTML = `
-    <div class="streak"><span class="num">${st.cur}</span><div class="txt"><strong>${sTitle}</strong><span>${sSub}${best}</span></div><div class="week" aria-label="Photos in the last 7 days">${week}${dots}</div></div>
-    <div><h2>${esc(fmtLong(tk))}</h2><p class="sub">${ph.length ? `${ph.length} of 3 photos` : 'No photos yet'}, ${usedN ? `${usedN} product${usedN > 1 ? 's' : ''} logged` : 'nothing logged yet'}${day.notes ? ', note added' : ''}</p></div>
-    ${slotsHTML(tk, true)}
-    ${plan}
-    <div class="today-actions" ${next ? '' : 'style="grid-template-columns:1fr"'}>
-      ${next ? `<label for="cameraInput" class="btn btn-tinted" data-photo-day="${tk}" data-angle="${next}">${ICON.camera}${esc(angleLabel(next))}</label>` : ''}
-      <button class="btn btn-primary" data-act="open-day" data-day="${tk}">Log today</button>
-    </div>
-    ${backupNote}`;
-  renderStreakPill();
+  $('#homeFoot').innerHTML = nPhotos >= 5 && (since === null || since >= 14) ? `<p class="today-foot">${since === null ? 'Your photos are only on this phone.' : `Last backup was ${since} days ago.`} <button data-act="open-settings">Back up now</button></p>` : '';
 }
 function renderInstallTip() {
   const show = IS_IOS && !STANDALONE && !EMBEDDED && !S.meta.installTipClosed;
@@ -1313,7 +1318,7 @@ function renderPhotos() {
     $('#photoList').innerHTML = `<div class="empty"><div class="art">${ICON.library}</div><h2>Your photos collect here</h2><p>Each day has three slots: front, left side and right side. Same spot and light each time makes changes easy to see.</p><button class="btn btn-primary" data-act="slot-menu" data-day="${tk}" data-angle="front">${ICON.camera}Take today's photos</button></div>`;
     return;
   }
-  const tile = (p, lab) => { const pi = S.picks.indexOf(p.id); return `<button class="ph ${pi > -1 ? 'picked' : ''}" data-act="photo-tap" data-id="${p.id}" data-day="${p.date}" aria-label="${esc(angleLabel(p.angle))} photo from ${esc(fmtLong(p.date))}"><img src="${p.url}" alt="" loading="lazy" decoding="async"><span class="lab">${esc(lab)}</span>${S.compareMode ? `<span class="pick">${pi > -1 ? pi + 1 : ''}</span>` : ''}</button>`; };
+  const tile = (p, lab) => { const pi = S.picks.indexOf(p.id); return `<button class="shot ${pi > -1 ? 'picked' : ''}" data-act="photo-tap" data-id="${p.id}" data-day="${p.date}" aria-label="${esc(angleLabel(p.angle))} photo from ${esc(fmtLong(p.date))}"><span class="pearl"><img src="${p.url}" alt="" loading="lazy" decoding="async"></span>${esc(lab)}${S.compareMode ? `<span class="pick">${pi > -1 ? pi + 1 : ''}</span>` : ''}</button>`; };
   let html = '';
   if (S.photoFilter === 'days') {
     const days = [...new Set(all.map(p => p.date))];
@@ -1322,7 +1327,7 @@ function renderPhotos() {
       html += `<section class="day-row"><h2>${esc(fmtShort(k))}${d === 0 ? '<small>Today</small>' : d === -1 ? '<small>Yesterday</small>' : ''}</h2><div class="slots">`;
       for (const { key, label } of ANGLES) {
         const p = slotPhoto(k, key);
-        html += p ? tile(p, label.split(' ')[0]) : `<button class="ph missing" data-act="open-day" data-day="${k}" aria-label="No ${esc(label)} photo, open day">${FACE[key]}${esc(label.split(' ')[0])}</button>`;
+        html += p ? tile(p, label.split(' ')[0]) : `<button class="shot empty" data-act="open-day" data-day="${k}" aria-label="No ${esc(label)} photo, open day"><span class="pearl">${FACE[key]}</span>${esc(label.split(' ')[0])}</button>`;
       }
       html += '</div></section>';
     }
@@ -1333,7 +1338,7 @@ function renderPhotos() {
     for (const p of list) { const g = p.date.slice(0, 7); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); }
     for (const [g, ps] of groups) {
       const title = fromKey(g + '-01').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-      html += `<section class="photo-month"><h2>${esc(title)}</h2><div class="photo-grid">${ps.map(p => tile(p, fmtDM(p.date))).join('')}</div></section>`;
+      html += `<section class="photo-month"><h2>${esc(title)}</h2><div class="slots">${ps.map(p => tile(p, fmtDM(p.date))).join('')}</div></section>`;
     }
   }
   $('#photoList').innerHTML = html;
@@ -1382,7 +1387,7 @@ function renderDaySheet() {
 function renderDayPhotos() {
   const k = S.openDay; const n = photosOn(k).filter(p => ANGLE_KEYS.includes(p.angle)).length;
   $('#photoCount').textContent = `${n} of 3`;
-  $('#dayPhotos').innerHTML = slotsHTML(k, false) + (n < 3 ? `<p class="slot-tip">${n ? 'Tap an empty slot to add that angle.' : 'Same spot, same light, no filter. Tap a slot to start, or pick all three from your library at once.'}</p>` : '');
+  $('#dayPhotos').innerHTML = slotsHTML(k) + (n < 3 ? `<p class="slot-tip">${n ? 'Tap an empty slot to add that angle.' : 'Same spot, same light, no filter. Tap a slot to start, or pick all three from your library at once.'}</p>` : '');
 }
 function useRow(p, k, slot, entry, extra) {
   const on = !!entry;
@@ -1570,11 +1575,11 @@ async function renderSettings() {
   const lb = S.meta.lastBackup;
   $('#settingsBody').innerHTML = `
     <p class="set-intro">${S.meta.syncOn ? 'Everything you log is saved on this iPhone and copied to your own private GitHub repository when you\'re online. The app still works without internet. With Ask, when you ask it something,' : 'Everything you log stays on this iPhone and the app works without internet. The only exception is Ask: when you ask it something,'} your diary and a few photos are sent to Google's free Gemini service to answer.</p>
+    ${themeHTML()}
     <div><p class="group-label">Backup</p><div class="group">
       ${pendingBackup ? `<button class="row action center" data-act="save-backup"><strong>Save backup file (${esc(pendingBackup.size)})</strong></button>` : `<button class="row action" data-act="make-backup"><span class="txt">Create backup</span>${ICON.chev}</button>`}
       <label for="restoreInput" class="row action"><span class="txt">Restore from backup</span>${ICON.chev}</label>
     </div><p class="group-foot">${pendingBackup ? 'Choose Save to Files, then iCloud Drive, so it\'s safe if you lose your phone.' : `Save a backup to Files or iCloud Drive every week or two.${lb ? ` Last backup ${esc(relDay(lb))}.` : ' No backup yet.'}`} Restoring adds a backup's entries to this phone.</p></div>
-    ${themeHTML()}
     ${aiSettingsHTML()}
     ${syncHTML()}
     <div><p class="group-label">On this iPhone</p><div class="group">
@@ -1646,7 +1651,7 @@ async function viewPhoto(id, k) {
   const d = diffDays(todayKey(), k);
   const t = photosOn(k).find(p => p.id === id); const im = $('#viewerImg'); im.style.transform = ''; im.src = t ? t.url : '';
   $('#viewerTitle').innerHTML = `${esc(angleLabel(t && t.angle))}<small>${esc(fmtShort(k))}${d === 0 ? ', today' : d === -1 ? ', yesterday' : ''}</small>`;
-  const rt = $('#viewerRetake'); rt.dataset.photoDay = k; rt.dataset.angle = (t && t.angle) || 'front'; rt.hidden = !(t && ANGLE_KEYS.includes(t.angle));
+  const rt = $('#viewerRetake'); rt.dataset.day = k; rt.dataset.angle = (t && t.angle) || 'front'; rt.hidden = !(t && ANGLE_KEYS.includes(t.angle));
   $('#viewerOpenDay').hidden = S.openDay === k && $('#daySheet').classList.contains('open');
   $('#viewer').hidden = false;
   const u = await fullURL(id); if (u && S.viewerPhoto && S.viewerPhoto.id === id) { const old = im.dataset.full; im.src = u; im.dataset.full = u; if (old) URL.revokeObjectURL(old); }
@@ -1664,8 +1669,9 @@ async function openCompare() {
   const [a, b] = S.picks.map(id => all.find(p => p.id === id)).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : x.createdAt - y.createdAt);
   const days = diffDays(a.date, b.date);
   $('#compareTitle').textContent = days ? `${days} day${days === 1 ? '' : 's'} apart` : 'Same day';
-  $('#compareBody').innerHTML = `<div><div class="cmp" id="cmp" style="--x:50%"><img src="${b.url}" alt="Photo from ${esc(fmtLong(b.date))}" id="cmpB"><img class="top" src="${a.url}" alt="Photo from ${esc(fmtLong(a.date))}" id="cmpA"><span class="divider"></span><span class="knob">${ICON.arrows}</span><span class="tag l">${esc(fmtDM(a.date))}</span><span class="tag r">${esc(fmtDM(b.date))}</span></div>
-    <p class="cmp-note">Drag across the photo to compare ${esc(fmtDM(a.date))} with ${esc(fmtDM(b.date))}.</p></div>`;
+  $('#compareBody').innerHTML = `<div><div class="cmp-ring"><div class="cmp" id="cmp" style="--x:50%"><img src="${b.url}" alt="Photo from ${esc(fmtLong(b.date))}" id="cmpB"><img class="top" src="${a.url}" alt="Photo from ${esc(fmtLong(a.date))}" id="cmpA"><span class="divider"></span><span class="knob">${ICON.arrows}</span></div></div>
+    <div class="cmp-dates"><span><strong>${esc(fmtDM(a.date))}</strong>${esc(angleLabel(a.angle))}</span><span><strong>${esc(fmtDM(b.date))}</strong>${esc(angleLabel(b.angle))}</span></div>
+    <p class="cmp-note">Drag across the circle to compare.</p></div>`;
   const cmp = $('#cmp');
   const drag = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--x', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
   cmp.addEventListener('pointerdown', e => { try { cmp.setPointerCapture(e.pointerId); } catch (_) {} drag(e.clientX); });
@@ -1675,6 +1681,68 @@ async function openCompare() {
   for (const [p, el] of [[a, '#cmpA'], [b, '#cmpB']]) { const u = await fullURL(p.id); const im = $(el); if (u && im) { im.src = u; im.dataset.full = u; } }
 }
 function closeCompare() { $$('#compareBody img').forEach(im => { if (im.dataset.full) URL.revokeObjectURL(im.dataset.full); }); closeSheet($('#compareSheet')); S.compareMode = false; S.picks = []; renderPhotos(); }
+
+
+/* ================= camera =================
+   The system camera can't show a custom frame, so the app has its own. The circle is as wide as the photo,
+   and every round photo in the app shows that same centre circle, so what fits here is never cut off.
+   The full 3:4 picture is still saved. If the camera can't open, the system camera is offered instead. */
+const CAM = { stream: null, facing: 'user', day: null, angle: null, replacing: false, run: 0, busy: false };
+const CAM_TIPS = { front: 'Fit your whole face inside the circle.', left: 'Turn so your left side faces the camera. Keep it inside the circle.', right: 'Turn so your right side faces the camera. Keep it inside the circle.' };
+function openCamera(day, angle) {
+  CAM.day = day || S.openDay || todayKey(); CAM.angle = ANGLE_KEYS.includes(angle) ? angle : 'front';
+  CAM.replacing = !!slotPhoto(CAM.day, CAM.angle);
+  S.photoTarget = { day: CAM.day, angle: CAM.angle };
+  if (!$('#viewer').hidden) closeViewer();
+  $('#cam').hidden = false; camLive(); startCamera();
+}
+function camLive() {
+  $('#camTitle').textContent = angleLabel(CAM.angle); $('#camTip').textContent = CAM_TIPS[CAM.angle];
+  $('#camShot').hidden = true; $('#camVideo').hidden = false;
+  $('#camAgain').hidden = $('#camUse').hidden = true; $('#camSnap').hidden = $('#camFlip').hidden = false;
+}
+function stopStream() { if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop()); CAM.stream = null; $('#camVideo').srcObject = null; }
+async function startCamera() {
+  const mine = ++CAM.run; stopStream();
+  $('#camFail').hidden = true; $('#camBox').hidden = false; $('#camSnap').disabled = true;
+  $('#camBox').classList.toggle('mirror', CAM.facing === 'user');
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('unsupported');
+    const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: CAM.facing, width: { ideal: 1920 }, height: { ideal: 1440 } } });
+    if (mine !== CAM.run || $('#cam').hidden) { st.getTracks().forEach(t => t.stop()); return; } // closed or flipped while it was opening
+    CAM.stream = st; const v = $('#camVideo'); v.srcObject = st;
+    try { await v.play(); } catch (e) {}
+    if (!v.videoWidth) await new Promise(res => v.addEventListener('loadedmetadata', res, { once: true }));
+    if (mine === CAM.run) $('#camSnap').disabled = false;
+  } catch (e) {
+    if (mine !== CAM.run || $('#cam').hidden) return;
+    $('#camBox').hidden = true; $('#camSnap').hidden = $('#camFlip').hidden = true; $('#camTip').textContent = '';
+    $('#camFailMsg').textContent = e && e.name === 'NotAllowedError' ? 'Skin Diary isn\'t allowed to use the camera. Allow it when asked, or in your iPhone\'s Settings.' : 'The camera couldn\'t open here.';
+    $('#camFail').hidden = false;
+  }
+}
+function snapPhoto() {
+  const v = $('#camVideo'), W = v.videoWidth, H = v.videoHeight; if (!CAM.stream || !W) return;
+  const w = Math.min(W, H * 3 / 4), h = w * 4 / 3, c = $('#camShot'); // same centred 3:4 area the preview shows
+  c.width = Math.round(w); c.height = Math.round(h);
+  c.getContext('2d').drawImage(v, (W - w) / 2, (H - h) / 2, w, h, 0, 0, c.width, c.height); // saved unmirrored, like the iPhone camera
+  haptic(); c.hidden = false; v.hidden = true;
+  $('#camSnap').hidden = $('#camFlip').hidden = true; $('#camAgain').hidden = $('#camUse').hidden = false;
+  $('#camTip').textContent = 'Is everything you want inside the circle?';
+}
+async function usePhoto() {
+  if (CAM.busy) return; CAM.busy = true;
+  try {
+    const { day, angle, replacing } = CAM;
+    const blob = await new Promise(res => $('#camShot').toBlob(res, 'image/jpeg', .92));
+    if (!blob) { toast('That photo couldn\'t be saved. Try again.', false); return; }
+    await addPhotos(day, [blob], angle);
+    const next = replacing ? null : missingAngles(day)[0];
+    if (next && slotPhoto(day, angle) && !$('#cam').hidden) { CAM.angle = next; S.photoTarget = { day, angle: next }; camLive(); if (!CAM.stream) startCamera(); }
+    else closeCamera();
+  } finally { CAM.busy = false; }
+}
+function closeCamera() { CAM.run++; stopStream(); $('#cam').hidden = true; $('#camShot').width = 0; }
 
 
 /* ================= ask (AI) =================
@@ -2289,7 +2357,14 @@ async function run(act, a = {}) {
     case 'compare-toggle': S.compareMode = !S.compareMode; S.picks = []; renderPhotos(); break;
     case 'photo-filter': S.photoFilter = ds.f; haptic(); renderPhotos(); break;
     case 'slot-menu': photoSheet(ds.day, ds.angle); break;
-    case 'streak-info': { const s = streakInfo(); toast(`${s.cur}-day photo streak${s.best > s.cur ? `. Best is ${s.best}` : ''}`); break; }
+    case 'streak-info': { const s = streakInfo(); toast(s.cur ? `${s.cur}-day photo streak${s.best > s.cur ? `. Best is ${s.best}` : ''}` : 'Take a photo today to start a streak', false); break; }
+    case 'toggle-month': S.fullMonth = !S.fullMonth; haptic(); renderCalendar(); break;
+    case 'open-camera': openCamera(ds.day, ds.angle); break;
+    case 'close-camera': closeCamera(); break;
+    case 'flip-camera': CAM.facing = CAM.facing === 'user' ? 'environment' : 'user'; startCamera(); break;
+    case 'snap': snapPhoto(); break;
+    case 'cam-again': camLive(); break;
+    case 'cam-use': usePhoto(); break;
     case 'close-compare': closeCompare(); break;
     case 'view-photo': viewPhoto(ds.id, ds.day); break;
     case 'close-viewer': closeViewer(); break;
@@ -2331,13 +2406,15 @@ for (const id of ['#cameraInput', '#libraryInput']) $(id).addEventListener('chan
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   const t = S.photoTarget || { day: S.openDay || todayKey(), angle: null };
   if (!$('#viewer').hidden) closeViewer();
+  if (!$('#cam').hidden) closeCamera();
   await addPhotos(t.day, files, t.angle);
 });
 $('#restoreInput').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await restoreBackup(f); });
 $('#addProductForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#newProduct'); addProduct(i.value); i.value = ''; i.blur(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || $('.as-wrap')) return;
-  if (!$('#viewer').hidden) closeViewer();
+  if (!$('#cam').hidden) closeCamera();
+  else if (!$('#viewer').hidden) closeViewer();
   else run('backdrop');
 });
 (() => { // swipe months
@@ -2350,7 +2427,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     if (todayKey() !== lastDay) { lastDay = todayKey(); const n = new Date(); S.month = { y: n.getFullYear(), m: n.getMonth() }; }
     renderAll(); if (S.openDay && $('#daySheet').classList.contains('open')) renderDayUses();
-  } else flushNotes();
+  } else { flushNotes(); if (!$('#cam').hidden) closeCamera(); }
 });
 
 /* ================= boot ================= */

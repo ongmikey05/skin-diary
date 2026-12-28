@@ -1,11 +1,12 @@
 /* Skin Diary offline cache. After the first open, the whole app loads from the phone, no internet needed.
    Your diary itself (photos, notes, products) lives in the phone's app storage, never in this cache. */
-const CACHE = 'skin-diary-68b690aa6a';
+const CACHE = 'skin-diary-fe118647cf';
 const FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './fraunces.woff2',
+  './figtree.woff2',
+  './yeseva-one.woff2',
   './icon-v2-180.png',
   './icon-v2-192.png',
   './icon-v2-512.png',
@@ -13,7 +14,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
