@@ -2,7 +2,9 @@
 
 A private, offline-first iPhone app for tracking skin progress day by day, with a built-in AI assistant that reads your diary and compares your photos over time.
 
-**Live app:** https://superb-gingersnap-1dc67b.netlify.app/ (open in Safari on iPhone, then Share → Add to Home Screen)
+**▶ Try it live:** https://superb-gingersnap-1dc67b.netlify.app/
+
+It opens in any browser and starts empty, because your diary is stored only on your own device. The screenshots below show it filled in. On iPhone, open it in Safari, then Share → Add to Home Screen.
 
 ![Skin Diary screenshots](screenshots.png)
 
