@@ -1,16 +1,16 @@
-/* Skin Diary offline cache. After the first open, the whole app loads from the phone, no internet needed.
+/* Skinseed offline cache. After the first open, the whole app loads from the phone, no internet needed.
    Your diary itself (photos, notes, products) lives in the phone's app storage, never in this cache. */
-const CACHE = 'skin-diary-bbbf376d40';
+const CACHE = 'skin-diary-07f9d634fd';
 const FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
   './figtree.woff2',
   './yeseva-one.woff2',
-  './icon-v2-180.png',
-  './icon-v2-192.png',
-  './icon-v2-512.png',
-  './icon-v2-maskable-512.png'
+  './icon-v3-180.png',
+  './icon-v3-192.png',
+  './icon-v3-512.png',
+  './icon-v3-maskable-512.png'
 ];
 
 self.addEventListener('install', e => {
@@ -38,6 +38,6 @@ self.addEventListener('fetch', e => {
       return res;
     }).catch(() => null);
     if (cached) { e.waitUntil(network); return cached; }
-    return (await network) || new Response('Skin Diary is offline and this file was not saved yet.', { status: 503 });
+    return (await network) || new Response('Skinseed is offline and this file was not saved yet.', { status: 503 });
   })());
 });

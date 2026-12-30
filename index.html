@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4/BCixbZEzCcxbA/jC9ZQ1AeQPjjklNvP009t84DQ3Y=' 'sha256-eCEPyfqSoBukNkE6k4pE5X+OR3pKrV9DN38JbooUQzo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'"><!--/CSP-->
+<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4/BCixbZEzCcxbA/jC9ZQ1AeQPjjklNvP009t84DQ3Y=' 'sha256-uI4OUgvZjumZCd1mqh/goo43y+jkAfahcOt+ZOArgb8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'"><!--/CSP-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skin Diary</title>
+<title>Skinseed</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--PWA-HEAD-->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Skin Diary">
+<meta name="apple-mobile-web-app-title" content="Skinseed">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <script>try{if(localStorage.getItem('sd-palette')==='choc')document.documentElement.dataset.palette='choc'}catch(e){}</script>
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-v2-180.png">
-<link rel="icon" type="image/png" href="icon-v2-192.png">
+<link rel="apple-touch-icon" href="icon-v3-180.png">
+<link rel="icon" type="image/png" href="icon-v3-192.png">
 
 <style>
 @font-face { font-family: 'Figtree'; src: url(figtree.woff2) format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
@@ -632,7 +632,7 @@ body.kb-open .tabbar { visibility: hidden; }
   <div class="scroller" id="scroller">
     <header class="navbar" id="navbar">
       <div class="navbar-inner">
-        <span class="nav-left"><span class="wordmark" id="wordmark">Skin Diary</span></span>
+        <span class="nav-left"><span class="wordmark" id="wordmark">Skinseed</span></span>
         <span class="nav-title" id="navTitle"></span>
         <span class="nav-right"><button class="pearl-btn" data-act="open-settings" aria-label="Settings, theme and backup"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/></svg></button></span>
       </div>
@@ -849,7 +849,7 @@ const ICON = {
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>',
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
-  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.5 3 5 8 0 15-5-7-4.5-12 0-15z"/><path d="M12 7v13"/></svg>',
+  seed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4.5c1.6 6.4.2 11.4-3.4 13.7-3.2 2-7.400 1.4-9-1.4s-.3-6.600 3-8.700c2.4-1.6 5.6-2.9 9.400-3.6z"/><path d="M16.5 8c.3 4.2-2.300 7.600-7 8.5"/></svg>',
 };
 
 const FACE = {
@@ -1302,7 +1302,7 @@ function renderToday() {
 }
 function renderInstallTip() {
   const show = IS_IOS && !STANDALONE && !EMBEDDED && !S.meta.installTipClosed;
-  $('#installTip').innerHTML = show ? `<div class="install"><img src="icon-v2-180.png" alt=""><div class="txt"><strong>Add Skin Diary to your Home Screen</strong><span>Tap ${ICON.share} Share, then Add to Home Screen. Do this before you start logging so your entries live in the app.</span></div><button class="x" data-act="close-install" aria-label="Hide">${ICON.x}</button></div>` : '';
+  $('#installTip').innerHTML = show ? `<div class="install"><img src="icon-v3-180.png" alt=""><div class="txt"><strong>Add Skinseed to your Home Screen</strong><span>Tap ${ICON.share} Share, then Add to Home Screen. Do this before you start logging so your entries live in the app.</span></div><button class="x" data-act="close-install" aria-label="Hide">${ICON.x}</button></div>` : '';
 }
 
 /* ================= photos view ================= */
@@ -1422,7 +1422,7 @@ function dayPlanHTML(k) {
 function renderDayUses() {
   const k = S.openDay; const day = dayOf(k); const list = sortedProducts();
   $('#editRoutines').hidden = !list.length;
-  if (!list.length) { $('#dayUses').innerHTML = `<div class="photo-empty"><div class="art">${ICON.leaf}</div><p>Add the products you use, then tick them off each day.</p><button class="btn btn-primary" data-act="go-products">Add products</button></div>`; return; }
+  if (!list.length) { $('#dayUses').innerHTML = `<div class="photo-empty"><div class="art">${ICON.seed}</div><p>Add the products you use, then tick them off each day.</p><button class="btn btn-primary" data-act="go-products">Add products</button></div>`; return; }
   let html = dayPlanHTML(k);
   if (!S.meta.routinesReviewed) html += `<div class="setup-card"><div class="txt"><strong>Set your morning and night routines</strong>Choose when you use each product, so each checklist only shows what you need.</div><button class="btn btn-primary btn-small" data-act="open-routines">Set up</button></div>`;
   for (const slot of ['am', 'pm']) {
@@ -1587,7 +1587,7 @@ async function renderSettings() {
       <div class="row stat-row"><span>Days with entries</span><span>${S.days.size}</span></div>
       <div class="row stat-row"><span>Products</span><span>${S.products.length}</span></div>
       ${usage ? `<div class="row stat-row"><span>Space used</span><span>${usage}</span></div>` : ''}
-    </div>${persisted === null ? '' : `<p class="group-foot">${persisted ? 'Storage is protected, so iPhone won\'t clear it to free up space.' : 'Open Skin Diary from your Home Screen icon so iPhone keeps your data protected.'}</p>`}</div>`;
+    </div>${persisted === null ? '' : `<p class="group-foot">${persisted ? 'Storage is protected, so iPhone won\'t clear it to free up space.' : 'Open Skinseed from your Home Screen icon so iPhone keeps your data protected.'}</p>`}</div>`;
   const about = $('#aiAbout'); let aboutT;
   if (about) about.addEventListener('input', () => { clearTimeout(aboutT); aboutT = setTimeout(() => setMeta('aiAbout', about.value.trim()), 400); });
 }
@@ -1605,7 +1605,7 @@ async function makeBackup() {
     }
     parts.push(']}');
     const blob = new Blob(parts, { type: 'application/json' });
-    pendingBackup = { blob, name: `skin-diary-backup-${todayKey()}.json`, size: `${(blob.size / 1048576).toFixed(1)} MB` };
+    pendingBackup = { blob, name: `skinseed-backup-${todayKey()}.json`, size: `${(blob.size / 1048576).toFixed(1)} MB` };
   } catch (e) { toast('Backup failed. Try again.', false); }
   finally { busy.remove(); }
   renderSettings();
@@ -1625,8 +1625,8 @@ async function saveBackup() {
 }
 async function restoreBackup(file) {
   let data;
-  try { data = JSON.parse(await file.text()); } catch (e) { toast('That file isn\'t a Skin Diary backup.', false); return; }
-  if (!data || data.app !== 'skin-diary') { toast('That file isn\'t a Skin Diary backup.', false); return; }
+  try { data = JSON.parse(await file.text()); } catch (e) { toast('That file isn\'t a Skinseed backup.', false); return; }
+  if (!data || data.app !== 'skin-diary') { toast('That file isn\'t a Skinseed backup.', false); return; }
   const n = (data.photos || []).length, d = (data.days || []).length;
   if (!(await actionSheet({ title: 'Restore this backup?', body: `It has ${n} photo${n === 1 ? '' : 's'} and ${d} day${d === 1 ? '' : 's'} of entries.`, ok: 'Restore', danger: false }))) return;
   const busy = showBusy('Restoring');
@@ -1717,7 +1717,7 @@ async function startCamera() {
   } catch (e) {
     if (mine !== CAM.run || $('#cam').hidden) return;
     $('#camBox').hidden = true; $('#camSnap').hidden = $('#camFlip').hidden = true; $('#camTip').textContent = '';
-    $('#camFailMsg').textContent = e && e.name === 'NotAllowedError' ? 'Skin Diary isn\'t allowed to use the camera. Allow it when asked, or in your iPhone\'s Settings.' : 'The camera couldn\'t open here.';
+    $('#camFailMsg').textContent = e && e.name === 'NotAllowedError' ? 'Skinseed isn\'t allowed to use the camera. Allow it when asked, or in your iPhone\'s Settings.' : 'The camera couldn\'t open here.';
     $('#camFail').hidden = false;
   }
 }
@@ -1837,7 +1837,7 @@ function buildContext() {
   }
   return L.join('\n');
 }
-const SYSTEM_PROMPT = `You are the skin check-in assistant inside Skin Diary, a private iPhone journal. The user takes three photos a day (front, left side, right side) and logs morning and night products, notes, and a slow introduction plan (spot tests, then full-face use) for products like Differin.
+const SYSTEM_PROMPT = `You are the skin check-in assistant inside Skinseed, a private iPhone journal. The user takes three photos a day (front, left side, right side) and logs morning and night products, notes, and a slow introduction plan (spot tests, then full-face use) for products like Differin.
 
 Your main job: look at the photos you are given and tell the user, quickly and honestly, whether their skin looks like it is improving, staying the same or getting worse.
 
@@ -1977,7 +1977,7 @@ async function askGemini(question, ui) {
   else userParts.push({ text: 'No photos are available yet.' });
   userParts.push({ text: `Question: ${question}` });
   const body = {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT + '\n\nTHE USER\'S SKIN DIARY\n\n' + buildContext() }] },
+    systemInstruction: { parts: [{ text: SYSTEM_PROMPT + '\n\nTHE USER\'S SKINSEED DIARY\n\n' + buildContext() }] },
     contents: [...history, { role: 'user', parts: userParts }],
     generationConfig: { maxOutputTokens: 8192, temperature: 0.4 },
   };
@@ -2249,7 +2249,7 @@ function syncHTML() {
 async function syncConnect() {
   const repo = $('#syncRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/(\.git)?\/*$/, ''), token = $('#syncKey').value.trim();
   SY.repo = repo; SY.err = '';
-  if (!store.db) SY.err = 'This browser isn\'t saving your diary, so it can\'t sync. Open Skin Diary from your Home Screen.';
+  if (!store.db) SY.err = 'This browser isn\'t saving your diary, so it can\'t sync. Open Skinseed from your Home Screen.';
   else if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) SY.err = 'Write the repository as username/skin-diary-data.';
   else if (!/^(github_pat_|ghp_)\w{20,}$/.test(token)) SY.err = 'Paste the whole key from GitHub. It starts with github_pat_.';
   if (SY.err) { renderSettings(); return; }
@@ -2369,7 +2369,7 @@ async function run(act, a = {}) {
     case 'view-photo': viewPhoto(ds.id, ds.day); break;
     case 'close-viewer': closeViewer(); break;
     case 'viewer-open-day': { const k = S.viewerPhoto.date; closeViewer(); openDay(k); break; }
-    case 'delete-photo': { const v = S.viewerPhoto; if (!v) break; if (await actionSheet({ title: 'This photo will be deleted from Skin Diary.', body: 'Backups you already saved keep it.', ok: 'Delete Photo' })) { closeViewer(); await deletePhoto(v.id, v.date); } break; }
+    case 'delete-photo': { const v = S.viewerPhoto; if (!v) break; if (await actionSheet({ title: 'This photo will be deleted from Skinseed.', body: 'Backups you already saved keep it.', ok: 'Delete Photo' })) { closeViewer(); await deletePhoto(v.id, v.date); } break; }
     case 'open-settings': pendingBackup = null; await renderSettings(); openSheet($('#settingsSheet')); break;
     case 'close-settings': closeSheet($('#settingsSheet')); break;
     case 'make-backup': makeBackup(); break;

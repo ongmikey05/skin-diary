@@ -1,4 +1,6 @@
-# Skin Diary
+# Skinseed
+
+*Formerly Skin Diary.*
 
 A private, offline-first iPhone app for tracking skin progress day by day, with a built-in AI assistant that reads your diary and compares your photos over time.
 
@@ -6,7 +8,7 @@ A private, offline-first iPhone app for tracking skin progress day by day, with 
 
 It opens in any browser and starts empty, because your diary is stored only on your own device. The screenshots below show it filled in. On iPhone, open it in Safari, then Share → Add to Home Screen.
 
-![Skin Diary screenshots](screenshots.png)
+![Skinseed screenshots](screenshots.png)
 
 *Screenshots use drawn placeholder faces and made-up entries, not real photos.*
 
